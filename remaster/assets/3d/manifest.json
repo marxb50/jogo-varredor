@@ -192,6 +192,221 @@
     },
     "trash_cluster_5": {
       "path": "assets/3d/models/trash_cluster_5.glb"
+    },
+    "wall_terrace_mid": {
+      "path": "assets/3d/models_v2/wall_terrace_mid.glb",
+      "source": "3dassets.dev",
+      "slug": "andean-terraces-and-stone-village-terrace-wall-mid-e99051dd"
+    },
+    "wall_terrace_steps": {
+      "path": "assets/3d/models_v2/wall_terrace_steps.glb",
+      "source": "3dassets.dev",
+      "slug": "andean-terraces-and-stone-village-terrace-flying-steps-2930f6d6"
+    },
+    "wall_brick_bay": {
+      "path": "assets/3d/models_v2/wall_brick_bay.glb",
+      "source": "3dassets.dev",
+      "slug": "battle-royale-town-and-airfield-wall-bay-brick-955302e0"
+    },
+    "wall_coastal_gate": {
+      "path": "assets/3d/models_v2/wall_coastal_gate.glb",
+      "source": "3dassets.dev",
+      "slug": "greek-island-village-and-harbour-whitewashed-wall-run--c281bd03"
+    },
+    "bridge_wood_real": {
+      "path": "assets/3d/models_v2/bridge_wood_real.glb",
+      "source": "3dassets.dev",
+      "slug": "meadow-courier-creek-footbridge"
+    },
+    "fence_picket": {
+      "path": "assets/3d/models_v2/fence_picket.glb",
+      "source": "3dassets.dev",
+      "slug": "meadow-courier-picket-fence"
+    },
+    "fence_gate": {
+      "path": "assets/3d/models_v2/fence_gate.glb",
+      "source": "3dassets.dev",
+      "slug": "meadow-courier-picket-garden-gate"
+    },
+    "cliff_block": {
+      "path": "assets/3d/models_v2/cliff_block.glb",
+      "source": "3dassets.dev",
+      "slug": "stylized-trees-and-rocks-kit-cliff-block-90c6ada6"
+    },
+    "boulder_large": {
+      "path": "assets/3d/models_v2/boulder_large.glb",
+      "source": "3dassets.dev",
+      "slug": "stylized-trees-and-rocks-kit-boulder-large-a97dd24d"
+    },
+    "boulder_mossy": {
+      "path": "assets/3d/models_v2/boulder_mossy.glb",
+      "source": "3dassets.dev",
+      "slug": "stylized-trees-and-rocks-kit-boulder-mossy-c374f016"
+    },
+    "rock_pile": {
+      "path": "assets/3d/models_v2/rock_pile.glb",
+      "source": "3dassets.dev",
+      "slug": "stylized-trees-and-rocks-kit-rock-pile-409aeb62"
+    },
+    "trash_skip_loaded": {
+      "path": "assets/3d/models_v2/trash_skip_loaded.glb",
+      "source": "3dassets.dev",
+      "slug": "recycling-and-waste-transfer-yard-recycling-and-waste--46317b01"
+    },
+    "trash_litter_bin": {
+      "path": "assets/3d/models_v2/trash_litter_bin.glb",
+      "source": "3dassets.dev",
+      "slug": "recycling-and-waste-transfer-yard-recycling-and-waste--67747b38"
+    },
+    "trash_park_bin": {
+      "path": "assets/3d/models_v2/trash_park_bin.glb",
+      "source": "3dassets.dev",
+      "slug": "city-park-and-playground-park-litter-bin-ec076777"
+    },
+    "trash_bottle_bank": {
+      "path": "assets/3d/models_v2/trash_bottle_bank.glb",
+      "source": "3dassets.dev",
+      "slug": "recycling-and-waste-transfer-yard-recycling-and-waste--b08860c2"
+    },
+    "trash_bag_trolley": {
+      "path": "assets/3d/models_v2/trash_bag_trolley.glb",
+      "source": "3dassets.dev",
+      "slug": "recycling-and-waste-transfer-yard-recycling-and-waste--be067ac9"
+    },
+    "trash_dumpster": {
+      "path": "assets/3d/models_v2/trash_dumpster.glb",
+      "source": "3dassets.dev",
+      "slug": "bank-vault-heist-kit-alley-dumpster-200bf5b7"
+    },
+    "trash_metal_can": {
+      "path": "assets/3d/models_v2/trash_metal_can.glb",
+      "source": "3dassets.dev",
+      "slug": "halloween-slasher-street-metal-trash-can-7b4be17a"
+    },
+    "tree_palm_mature": {
+      "path": "assets/3d/models_v2/tree_palm_mature.glb",
+      "source": "3dassets.dev",
+      "slug": "stylized-trees-and-rocks-kit-palm-mature-beca4440"
+    },
+    "tree_palm_leaning": {
+      "path": "assets/3d/models_v2/tree_palm_leaning.glb",
+      "source": "3dassets.dev",
+      "slug": "stylized-trees-and-rocks-kit-palm-leaning-54932643"
+    },
+    "tree_oak_mature": {
+      "path": "assets/3d/models_v2/tree_oak_mature.glb",
+      "source": "3dassets.dev",
+      "slug": "stylized-trees-and-rocks-kit-oak-mature-658d06b2"
+    },
+    "tree_apple": {
+      "path": "assets/3d/models_v2/tree_apple.glb",
+      "source": "3dassets.dev",
+      "slug": "meadow-courier-village-apple-tree"
+    },
+    "bush_flowering_real": {
+      "path": "assets/3d/models_v2/bush_flowering_real.glb",
+      "source": "3dassets.dev",
+      "slug": "stylized-trees-and-rocks-kit-bush-flowering-6e410c7f"
+    },
+    "bush_round_real": {
+      "path": "assets/3d/models_v2/bush_round_real.glb",
+      "source": "3dassets.dev",
+      "slug": "stylized-trees-and-rocks-kit-bush-round-b06cf36c"
+    },
+    "flowers_red": {
+      "path": "assets/3d/models_v2/flowers_red.glb",
+      "source": "3dassets.dev",
+      "slug": "stylized-trees-and-rocks-kit-flower-red-07e8b96f"
+    },
+    "flowers_yellow": {
+      "path": "assets/3d/models_v2/flowers_yellow.glb",
+      "source": "3dassets.dev",
+      "slug": "stylized-trees-and-rocks-kit-flower-yellow-5d7e0e00"
+    },
+    "grass_tuft": {
+      "path": "assets/3d/models_v2/grass_tuft.glb",
+      "source": "3dassets.dev",
+      "slug": "stylized-trees-and-rocks-kit-grass-tuft-tall-be191773"
+    },
+    "mushrooms": {
+      "path": "assets/3d/models_v2/mushrooms.glb",
+      "source": "3dassets.dev",
+      "slug": "stylized-trees-and-rocks-kit-mushroom-group-55ee1945"
+    },
+    "fountain_plaza": {
+      "path": "assets/3d/models_v2/fountain_plaza.glb",
+      "source": "3dassets.dev",
+      "slug": "medieval-rts-faction-buildings-fountain-plaza-be32412a"
+    },
+    "house_cottage": {
+      "path": "assets/3d/models_v2/house_cottage.glb",
+      "source": "3dassets.dev",
+      "slug": "meadow-courier-garden-cottage"
+    },
+    "house_post": {
+      "path": "assets/3d/models_v2/house_post.glb",
+      "source": "3dassets.dev",
+      "slug": "meadow-courier-post-office"
+    },
+    "market_awning": {
+      "path": "assets/3d/models_v2/market_awning.glb",
+      "source": "3dassets.dev",
+      "slug": "meadow-courier-parcel-market-awning"
+    },
+    "house_coastal": {
+      "path": "assets/3d/models_v2/house_coastal.glb",
+      "source": "3dassets.dev",
+      "slug": "greek-island-village-and-harbour-cube-house-medium-2499b4b8"
+    },
+    "park_bench_real": {
+      "path": "assets/3d/models_v2/park_bench_real.glb",
+      "source": "3dassets.dev",
+      "slug": "city-park-and-playground-park-bench-dfa5e953"
+    },
+    "park_lamp_real": {
+      "path": "assets/3d/models_v2/park_lamp_real.glb",
+      "source": "3dassets.dev",
+      "slug": "city-park-and-playground-park-lamp-post-6771a338"
+    },
+    "park_tower": {
+      "path": "assets/3d/models_v2/park_tower.glb",
+      "source": "3dassets.dev",
+      "slug": "city-park-and-playground-play-tower-with-roof-924f68f3"
+    },
+    "park_slide": {
+      "path": "assets/3d/models_v2/park_slide.glb",
+      "source": "3dassets.dev",
+      "slug": "city-park-and-playground-playground-slide-ffdeee73"
+    },
+    "car_city": {
+      "path": "assets/3d/models_v2/car_city.glb",
+      "source": "3dassets.dev",
+      "slug": "car-park-and-road-vehicle-fleet-city-car-033e3215"
+    },
+    "car_pickup": {
+      "path": "assets/3d/models_v2/car_pickup.glb",
+      "source": "3dassets.dev",
+      "slug": "car-park-and-road-vehicle-fleet-single-cab-pickup-d8596d33"
+    },
+    "rocket_gantry": {
+      "path": "assets/3d/models_v2/rocket_gantry.glb",
+      "source": "3dassets.dev",
+      "slug": "rocket-launch-pad-and-gantry-gantry-tower-section-67a2fd01"
+    },
+    "rocket_blast_fence": {
+      "path": "assets/3d/models_v2/rocket_blast_fence.glb",
+      "source": "3dassets.dev",
+      "slug": "rocket-launch-pad-and-gantry-blast-fence-panel-b2baf140"
+    },
+    "npc_waving": {
+      "path": "assets/3d/models_v2/npc_waving.glb",
+      "source": "3dassets.dev",
+      "slug": "low-poly-character-figures-civilian-waving-a7248cbd"
+    },
+    "npc_cleaner": {
+      "path": "assets/3d/models_v2/npc_cleaner.glb",
+      "source": "3dassets.dev",
+      "slug": "low-poly-character-figures-cleaner-with-mop-579c8a9e"
     }
   }
 }

@@ -409,6 +409,7 @@ export class Renderer25D {
   cloneModel(key, targetHeight = null, cast = true) {
     const src = this.models[key];
     if (!src) return null;
+    const wrap = new THREE.Group();
     const clone = src.clone(true);
     clone.traverse((o) => {
       if (o.isMesh) {
@@ -416,16 +417,20 @@ export class Renderer25D {
         o.receiveShadow = true;
       }
     });
+    wrap.add(clone);
     if (targetHeight) {
+      clone.updateMatrixWorld(true);
       const box = new THREE.Box3().setFromObject(clone);
       const sz = new THREE.Vector3();
       box.getSize(sz);
       if (sz.y > 0.001) clone.scale.setScalar(targetHeight / sz.y);
       clone.updateMatrixWorld(true);
       const b2 = new THREE.Box3().setFromObject(clone);
-      clone.position.y -= b2.min.y;
+      const ctr = new THREE.Vector3();
+      b2.getCenter(ctr);
+      clone.position.set(-ctr.x, -b2.min.y, -ctr.z);
     }
-    return clone;
+    return wrap;
   }
 
   makePBRMat(pbrKey, fallbackTexKey, colorHex, rx = 1, ry = 1, rough = 0.85, metal = 0.0) {
@@ -648,72 +653,87 @@ export class Renderer25D {
       }
     }
 
-    // Midground stone promenade
+    // Midground stone promenade aligned cleanly behind the sidewalk curb across all stages
+    const lowestRoadPx = Math.max(520, ...stage.solids.filter((s) => s.kind === 'road').map((s) => s.y));
+    const promTop = toWorldY(lowestRoadPx) - 0.06;
     const prom = new THREE.Mesh(
       new THREE.BoxGeometry(stageW + 30, 0.5, 11),
       this.makePBRMat('pavement', 'cobblestone', 0x9b9ba2, stageW * 0.28, 1.4, 0.82)
     );
-    prom.position.set(stageW * 0.5, -1.55, -7.2);
+    prom.position.set(stageW * 0.5, promTop - 0.25, -7.9);
     prom.receiveShadow = true;
     this.sceneryGroup.add(prom);
 
-    // Vibrant Parnamirim colonial homes + lush tropical palms & trees (no dull grey facades or dead-brown palms!)
-    const bldgPool = ['colonial_house_a', 'colonial_house_b', 'colonial_house_c'].filter((k) => this.models[k]);
-    const treePool = ['palm_tree', 'leafy_tree'].filter((k) => this.models[k]);
-    const bushPool = ['flowering_bush'].filter((k) => this.models[k]);
-    const lampPool = ['q_lamp_single', 'q_lamp_double', 'street_lamp'].filter((k) => this.models[k]);
+    // Upgraded CC0 3DAssets.dev + Parnamirim houses, walls, lush trees, cars & recycling props!
+    const bldgPool = ['house_cottage', 'house_post', 'house_coastal', 'colonial_house_a', 'colonial_house_b', 'colonial_house_c'].filter((k) => this.models[k]);
+    const treePool = ['tree_palm_mature', 'tree_palm_leaning', 'tree_oak_mature', 'tree_apple', 'palm_tree', 'leafy_tree'].filter((k) => this.models[k]);
+    const bushPool = ['bush_flowering_real', 'bush_round_real', 'flowering_bush'].filter((k) => this.models[k]);
+    const lampPool = ['park_lamp_real', 'q_lamp_single', 'q_lamp_double'].filter((k) => this.models[k]);
+    const propPool = ['car_city', 'car_pickup', 'trash_dumpster', 'trash_litter_bin', 'trash_bag_trolley', 'park_bench_real'].filter((k) => this.models[k]);
     let idx = 0;
     for (let x = 1; x < stageW + 14; x += 6.2) {
       const bk = bldgPool[idx % bldgPool.length];
       const bh = 4.95 + (idx % 3) * 0.35;
       const bldg = this.cloneModel(bk, bh);
       if (bldg) {
-        bldg.position.set(x, -1.3, -8.2 - (idx % 2) * 0.9);
+        bldg.position.set(x, promTop, -8.2 - (idx % 2) * 0.9);
         this.sceneryGroup.add(bldg);
       }
 
-      // Lush tropical palms & canopy trees
+      // Lush tropical palms & stylized canopy trees
       const tk = treePool[idx % treePool.length];
       const tree = this.cloneModel(tk, 5.4 + (idx % 3) * 0.7);
       if (tree) {
-        tree.position.set(x + 2.9, -1.3, -4.3 - (idx % 2) * 0.5);
+        tree.position.set(x + 2.9, promTop, -4.3 - (idx % 2) * 0.5);
         this.sceneryGroup.add(tree);
       }
       const bsk = bushPool[idx % bushPool.length];
-      const bush = this.cloneModel(bsk, 1.15);
+      const bush = this.cloneModel(bsk, 1.2);
       if (bush) {
-        bush.position.set(x + 1.4, -1.3, -3.4);
+        bush.position.set(x + 1.4, promTop, -3.4);
         this.sceneryGroup.add(bush);
+      }
+
+      // Street furniture: cars, recycling dumpsters, brick walls, lamps & benches
+      if (propPool.length > 0 && idx % 3 === 0) {
+        const pk = propPool[Math.floor(idx / 3) % propPool.length];
+        const isCar = pk.startsWith('car_');
+        const pm = this.cloneModel(pk, isCar ? 2.05 : (pk.includes('dumpster') ? 1.55 : 1.15));
+        if (pm) {
+          pm.position.set(x + 0.5, promTop, isCar ? -4.8 : -3.8);
+          if (isCar) pm.rotation.y = Math.PI * 0.5;
+          this.sceneryGroup.add(pm);
+        }
       }
 
       // Streetlamps, traffic lights, benches, recycle bins & road signs
       if (idx % 2 === 0) {
         const lamp = this.cloneModel(lampPool[idx % lampPool.length], 4.2);
         if (lamp) {
-          lamp.position.set(x + 2.5, -1.3, -2.9);
+          lamp.position.set(x + 2.5, promTop, -2.9);
           this.sceneryGroup.add(lamp);
           // Warm blooming bulb halo
           const bulb = new THREE.Mesh(
             new THREE.SphereGeometry(0.16, 10, 8),
             new THREE.MeshBasicMaterial({ color: 0xffe49e })
           );
-          bulb.position.set(x + 2.5, 2.75, -2.9);
+          bulb.position.set(x + 2.5, promTop + 4.05, -2.9);
           this.sceneryGroup.add(bulb);
         }
       } else if (this.models.q_traffic_light) {
         const tl = this.cloneModel('q_traffic_light', 4.0);
-        tl.position.set(x + 2.4, -1.3, -2.9);
+        tl.position.set(x + 2.4, promTop, -2.9);
         this.sceneryGroup.add(tl);
       }
 
       if (idx % 3 === 1 && this.models.recycle_bin) {
         const bin = this.cloneModel('recycle_bin', 1.05);
-        bin.position.set(x + 0.6, -1.3, -3.0);
+        bin.position.set(x + 0.6, promTop, -3.0);
         this.sceneryGroup.add(bin);
       }
       if (idx % 4 === 2 && this.models.q_sign_stop) {
         const sg = this.cloneModel('q_sign_stop', 2.6);
-        sg.position.set(x - 1.2, -1.3, -2.6);
+        sg.position.set(x - 1.2, promTop, -2.6);
         this.sceneryGroup.add(sg);
       }
       idx++;

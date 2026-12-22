@@ -341,6 +341,7 @@ function makeMat(pbrKey, colorHex, rx = 1, ry = 1, rough = 0.85, metal = 0.0) {
 function cloneModel(key, targetHeight = null, cast = true) {
   const src = models[key];
   if (!src) return null;
+  const wrap = new THREE.Group();
   const clone = src.clone(true);
   clone.traverse((o) => {
     if (o.isMesh) {
@@ -348,16 +349,21 @@ function cloneModel(key, targetHeight = null, cast = true) {
       o.receiveShadow = true;
     }
   });
+  wrap.add(clone);
   if (targetHeight) {
+    clone.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(clone);
     const sz = new THREE.Vector3();
     box.getSize(sz);
     if (sz.y > 0.001) clone.scale.setScalar(targetHeight / sz.y);
     clone.updateMatrixWorld(true);
     const b2 = new THREE.Box3().setFromObject(clone);
-    clone.position.y -= b2.min.y;
+    const ctr = new THREE.Vector3();
+    b2.getCenter(ctr);
+    // Center XZ pivot cleanly AND rest base flush at local Y = 0!
+    clone.position.set(-ctr.x, -b2.min.y, -ctr.z);
   }
-  return clone;
+  return wrap;
 }
 
 // --- Star & Red Coin Geometry Builders ---
@@ -454,6 +460,10 @@ function buildWorldMeshes() {
 
   // Discs / Tiers / Floating Islands
   for (const d of world.discs) {
+    // Hide primitive fountain cylinders when real 3D fountain_plaza.glb is loaded (collision discs remain active!)
+    if ((d.id === 'fountain_base' || d.id === 'fountain_core') && models.fountain_plaza) {
+      continue;
+    }
     if (d.visualOnly) {
       const m = new THREE.Mesh(new THREE.CylinderGeometry(d.r, d.r, 0.08, 40), matPalette[d.mat] || matPalette.pavement);
       m.position.set(d.x, d.y - 0.03, d.z);
@@ -480,45 +490,31 @@ function buildWorldMeshes() {
     worldGroup.add(cap);
   }
 
-  // Water ring inside Fountain
-  const water = new THREE.Mesh(
-    new THREE.CylinderGeometry(3.05, 3.05, 0.16, 32),
-    new THREE.MeshStandardMaterial({ color: 0x35d6ff, emissive: 0x0a5a88, emissiveIntensity: 0.2, roughness: 0.15, metalness: 0.2 })
-  );
-  water.position.set(0, 1.18, -2);
-  worldGroup.add(water);
+  // Skip plain blue fountain disc when real 3D fountain_plaza.glb loaded!
+  if (!models.fountain_plaza) {
+    const water = new THREE.Mesh(
+      new THREE.CylinderGeometry(3.05, 3.05, 0.16, 32),
+      new THREE.MeshStandardMaterial({ color: 0x35d6ff, emissive: 0x0a5a88, emissiveIntensity: 0.2, roughness: 0.15, metalness: 0.2 })
+    );
+    water.position.set(0, 1.18, -2);
+    worldGroup.add(water);
+  }
 
-  // Solid boxes & Colonial Houses
+  // Solid boxes & Real 3D Houses / Bridges (hide primitive box if real 3D model covers it!)
   for (const b of world.boxes) {
     if (b.isHouse) {
-      const hm = cloneModel(b.isHouse, b.yTop + 1.2);
-      if (hm) {
-        hm.position.set(b.x, 0, b.z);
-        hm.rotation.y = b.yaw || 0;
-        worldGroup.add(hm);
-      } else {
-        const box = new THREE.Mesh(new THREE.BoxGeometry(b.w, b.yTop - b.yBot, b.d), matPalette[b.mat] || matPalette.wood);
-        box.position.set(b.x, (b.yTop + b.yBot) * 0.5, b.z);
-        box.castShadow = true;
-        box.receiveShadow = true;
-        worldGroup.add(box);
-      }
-      // Subtle walkable roof deck marker so players know roofs are climbable!
-      const deck = new THREE.Mesh(
-        new THREE.BoxGeometry(b.w - 0.2, 0.18, b.d - 0.2),
-        matPalette[b.mat] || matPalette.wood
-      );
-      deck.position.set(b.x, b.yTop - 0.09, b.z);
-      deck.receiveShadow = true;
-      worldGroup.add(deck);
-    } else {
-      const h = b.yTop - b.yBot;
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(b.w, h, b.d), matPalette[b.mat] || matPalette.wood);
-      mesh.position.set(b.x, b.yBot + h * 0.5, b.z);
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      worldGroup.add(mesh);
+      // Houses are now rendered with real 3D house_cottage / house_post / house_coastal props!
+      continue;
     }
+    if (b.id === 'east_bridge' && models.bridge_wood_real) {
+      continue;
+    }
+    const h = b.yTop - b.yBot;
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(b.w, h, b.d), matPalette[b.mat] || matPalette.wood);
+    mesh.position.set(b.x, b.yBot + h * 0.5, b.z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    worldGroup.add(mesh);
   }
 
   // Spiral Mountain Inclined Ramps (oriented solid slabs matching exact analytical slope!)
@@ -580,17 +576,22 @@ function buildWorldMeshes() {
     if (pr.cloud) cloudMeshes.push({ mesh: m, baseX: pr.x, baseY: pr.y, speed: 0.4 + Math.random() * 0.5 });
   }
 
-  // Trash Clusters (18)
-  const clusterKeys = ['trash_cluster_1', 'trash_cluster_2', 'trash_cluster_3', 'trash_cluster_4', 'trash_cluster_5'];
-  for (const d of world.trash) {
-    const m = cloneModel(clusterKeys[d.variant % clusterKeys.length], 0.86) || new THREE.Mesh(
+  // Real 3D Trash Clusters + 3DAssets.dev metal cans & bins mixed in!
+  const clusterKeys = [
+    'trash_cluster_1', 'trash_cluster_2', 'trash_cluster_3',
+    'trash_metal_can', 'trash_cluster_4', 'trash_park_bin', 'trash_cluster_5',
+  ].filter((k) => models[k]);
+  for (let i = 0; i < world.trash.length; i++) {
+    const d = world.trash[i];
+    const k = clusterKeys[i % clusterKeys.length];
+    const m = cloneModel(k, k.includes('bin') || k.includes('can') ? 1.05 : 0.88) || new THREE.Mesh(
       new THREE.ConeGeometry(0.48, 0.55, 7),
       new THREE.MeshStandardMaterial({ color: 0x6b4b34 })
     );
     m.position.set(d.x, d.y, d.z);
     const halo = new THREE.Mesh(
-      new THREE.TorusGeometry(0.62, 0.045, 8, 22),
-      new THREE.MeshBasicMaterial({ color: 0xffe14d, transparent: true, opacity: 0.75 })
+      new THREE.TorusGeometry(0.65, 0.045, 8, 22),
+      new THREE.MeshBasicMaterial({ color: 0xffe14d, transparent: true, opacity: 0.78 })
     );
     halo.rotation.x = Math.PI * 0.5;
     halo.position.y = 0.07;
@@ -693,11 +694,21 @@ async function loadAssets() {
     }));
 
     const neededModels = [
-      'barreira_tower', 'colonial_house_a', 'colonial_house_b', 'colonial_house_c',
-      'palm_tree', 'leafy_tree', 'flowering_bush', 'q_lamp_double', 'bench',
-      'q_cloud_1', 'q_cloud_2', 'q_cloud_3',
+      // Landmarks, clouds, enemies & composite trash
+      'barreira_tower', 'q_cloud_1', 'q_cloud_2', 'q_cloud_3',
       'trash_cluster_1', 'trash_cluster_2', 'trash_cluster_3', 'trash_cluster_4', 'trash_cluster_5',
       'enemy_dustball', 'enemy_imp', 'enemy_smog',
+      // 3DAssets.dev CC0 v2 pack — walls, bridge, cliffs, trash, trees, fountain, houses, cars, NPCs!
+      'wall_terrace_mid', 'wall_terrace_steps', 'wall_brick_bay', 'wall_coastal_gate',
+      'bridge_wood_real', 'fence_picket', 'fence_gate',
+      'cliff_block', 'boulder_large', 'boulder_mossy', 'rock_pile',
+      'trash_skip_loaded', 'trash_litter_bin', 'trash_park_bin', 'trash_bottle_bank',
+      'trash_bag_trolley', 'trash_dumpster', 'trash_metal_can',
+      'tree_palm_mature', 'tree_palm_leaning', 'tree_oak_mature', 'tree_apple',
+      'bush_flowering_real', 'bush_round_real', 'flowers_red', 'flowers_yellow', 'grass_tuft', 'mushrooms',
+      'fountain_plaza', 'house_cottage', 'house_post', 'market_awning', 'house_coastal',
+      'park_bench_real', 'park_lamp_real', 'park_tower', 'park_slide',
+      'car_city', 'car_pickup', 'rocket_gantry', 'rocket_blast_fence', 'npc_waving', 'npc_cleaner',
     ];
     await Promise.all(neededModels.map(async (k) => {
       const meta = manifest.models?.[k];

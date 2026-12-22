@@ -156,36 +156,99 @@ export function createWorldData() {
     { id: 2, name: 'Mutirão 100% Limpo',   x: 0.0, y: 2.3,  z: 9.0,   unlocked: false, collected: false },
   ];
 
-  // Scenic props (trees, palms, bushes, lamps, benches, clouds)
+  // Scenic CC0 3D models (3DAssets.dev models_v2 + Barreira tower + clouds)
   const props = [
-    // Landmark Barreira do Inferno rocket tower neatly seated inside the Summit Launchpad!
-    { model: 'barreira_tower', x: 1.4, y: 13.5, z: -22.2, h: 14.2, yaw: 0.2 },
-    // Palms framing spawn & island
-    { model: 'palm_tree', x: -10.5, y: 0, z: 16.5, h: 6.4, yaw: 0.4 },
-    { model: 'palm_tree', x: 10.5,  y: 0, z: 16.5, h: 6.8, yaw: 1.9 },
-    { model: 'palm_tree', x: -12.5, y: 0, z: 2.5,  h: 6.0, yaw: 2.6 },
-    { model: 'palm_tree', x: 12.5,  y: 0, z: 0.5,  h: 6.6, yaw: 0.9 },
-    { model: 'palm_tree', x: 32.5,  y: 1.4, z: 11.2, h: 6.4, yaw: 1.2 },
-    { model: 'palm_tree', x: 26.2,  y: 1.4, z: 2.0,  h: 5.8, yaw: 3.1 },
-    { model: 'palm_tree', x: -23.5, y: 10.5, z: -13.2, h: 5.2, yaw: 0.7 },
-    // Leafy trees & flowering bushes
-    { model: 'leafy_tree', x: -16.5, y: 0, z: 26.5, h: 5.6, yaw: 0.2 },
-    { model: 'leafy_tree', x: 14.5,  y: 0, z: 26.0, h: 5.8, yaw: 1.5 },
-    { model: 'leafy_tree', x: 14.2,  y: 0, z: -6.5, h: 5.4, yaw: 2.1 },
-    { model: 'leafy_tree', x: -17.2, y: 10.5, z: -6.8, h: 4.4, yaw: 0.8 },
-    { model: 'flowering_bush', x: -5.5, y: 0, z: 18.2, h: 1.35, yaw: 0 },
-    { model: 'flowering_bush', x: 5.5,  y: 0, z: 18.2, h: 1.35, yaw: 1.2 },
-    { model: 'flowering_bush', x: 28.0, y: 1.4, z: 11.8, h: 1.25, yaw: 0.4 },
-    { model: 'flowering_bush', x: -22.5, y: 10.5, z: -6.2, h: 1.2, yaw: 2.0 },
-    // Lamps & benches
-    { model: 'q_lamp_double', x: -7.5, y: 0, z: 12.8, h: 4.8, yaw: 0 },
-    { model: 'q_lamp_double', x: 7.5,  y: 0, z: 12.8, h: 4.8, yaw: 0 },
-    { model: 'q_lamp_double', x: -4.2, y: 13.5, z: -15.2, h: 4.4, yaw: 0.4 },
-    { model: 'q_lamp_double', x: 4.2,  y: 13.5, z: -15.2, h: 4.4, yaw: -0.4 },
-    { model: 'bench', x: -6.5, y: 0, z: -2.0, h: 1.05, yaw: Math.PI * 0.5 },
-    { model: 'bench', x: 6.5,  y: 0, z: -2.0, h: 1.05, yaw: -Math.PI * 0.5 },
-    { model: 'bench', x: 31.8, y: 1.4, z: 2.6, h: 1.05, yaw: -0.5 },
-    // Pure white clouds floating around island & beneath Sky Island
+    // Landmark Barreira do Inferno rocket tower + real gantry (back-right flank!) & blast fence on Summit!
+    { model: 'barreira_tower',     x: 1.4,   y: 13.5, z: -22.2, h: 14.2, yaw: 0.2 },
+    { model: 'rocket_gantry',      x: 5.5,   y: 13.5, z: -23.8, h: 6.2,  yaw: -0.6 },
+    { model: 'rocket_blast_fence', x: 0.0,   y: 13.5, z: -26.8, h: 2.2,  yaw: 0.0 },
+    { model: 'rocket_blast_fence', x: -5.4,  y: 13.5, z: -24.5, h: 2.2,  yaw: 0.8 },
+    { model: 'rocket_blast_fence', x: 5.4,   y: 13.5, z: -24.5, h: 2.2,  yaw: -0.8 },
+
+    // Central Plaza Real 3D Fountain!
+    { model: 'fountain_plaza', x: 0.0, y: 0.0, z: -2.0, h: 3.3, yaw: 0.0 },
+
+    // Real 3D Arched Wooden Bridge spanning East Plaza -> Recycling Park
+    { model: 'bridge_wood_real', x: 18.5, y: 0.45, z: 6.0, h: 2.8, yaw: Math.PI * 0.5 },
+
+    // Real rocky cliffs & mossy boulders around the Spiral Mountain base!
+    { model: 'cliff_block',   x: -14.8, y: 0.0, z: -18.5, h: 4.8, yaw: 0.4 },
+    { model: 'cliff_block',   x: 14.5,  y: 0.0, z: -21.0, h: 5.2, yaw: 2.1 },
+    { model: 'boulder_large', x: 11.5,  y: 0.0, z: -10.5, h: 2.6, yaw: 0.9 },
+    { model: 'boulder_mossy', x: -12.2, y: 0.0, z: -5.5,  h: 2.2, yaw: 1.7 },
+    { model: 'rock_pile',     x: -9.0,  y: 0.0, z: 22.8,  h: 1.6, yaw: 0.3 },
+    { model: 'rock_pile',     x: 10.5,  y: 0.0, z: 22.5,  h: 1.7, yaw: 2.4 },
+    { model: 'wall_terrace_steps', x: -5.5, y: 0.0, z: -4.2, h: 2.3, yaw: -0.6 },
+
+    // Real 3D Town Houses, Brick/Coastal Walls & Fences around the Plaza!
+    { model: 'house_cottage',     x: -19.5, y: 0.0, z: 12.2, h: 5.6, yaw: Math.PI * 0.5 },
+    { model: 'house_post',        x: -19.5, y: 0.0, z: 21.0, h: 5.5, yaw: Math.PI * 0.5 },
+    { model: 'house_coastal',     x: 19.5,  y: 0.0, z: 17.5, h: 5.4, yaw: -Math.PI * 0.5 },
+    { model: 'market_awning',     x: 12.8,  y: 0.0, z: 12.8, h: 3.1, yaw: -Math.PI * 0.5 },
+    { model: 'wall_brick_bay',    x: -10.8, y: 0.0, z: 26.2, h: 2.8, yaw: 0.1 },
+    { model: 'wall_coastal_gate', x: 10.5,  y: 0.0, z: 25.8, h: 3.0, yaw: -0.15 },
+    { model: 'fence_picket',      x: -7.5,  y: 0.0, z: 18.8, h: 1.1, yaw: 0.0 },
+    { model: 'fence_picket',      x: 7.5,   y: 0.0, z: 18.8, h: 1.1, yaw: 0.0 },
+    { model: 'fence_gate',        x: -14.2, y: 0.0, z: 16.5, h: 1.6, yaw: Math.PI * 0.5 },
+
+    // Parked 3D Vehicles & Playground Props!
+    { model: 'car_city',   x: -12.8, y: 0.0, z: 21.8, h: 1.85, yaw: 0.65 },
+    { model: 'car_pickup', x: 13.8,  y: 0.0, z: 21.5, h: 2.05, yaw: -0.55 },
+    { model: 'park_tower', x: -16.2, y: 0.0, z: 2.5,  h: 4.2,  yaw: 0.8 },
+    { model: 'park_slide', x: -12.8, y: 0.0, z: 1.2,  h: 2.4,  yaw: -0.8 },
+
+    // Real 3D Recycling Park Props (East Island)!
+    { model: 'trash_skip_loaded', x: 27.8, y: 1.4, z: 11.2, h: 2.2, yaw: -0.3 },
+    { model: 'trash_bottle_bank', x: 33.8, y: 1.4, z: 8.4,  h: 2.0, yaw: -1.2 },
+    { model: 'trash_dumpster',    x: 32.5, y: 1.4, z: 3.2,  h: 1.8, yaw: -2.1 },
+    { model: 'trash_bag_trolley', x: 26.8, y: 1.4, z: 3.4,  h: 1.4, yaw: 0.5 },
+    { model: 'trash_litter_bin',  x: 11.5, y: 0.0, z: 1.8,  h: 1.2, yaw: 0.0 },
+
+    // Cheering 3D NPCs!
+    { model: 'npc_waving',  x: -4.2, y: 0.0, z: 16.5, h: 1.95, yaw: 0.5 },
+    { model: 'npc_cleaner', x: 4.8,  y: 0.0, z: 16.2, h: 1.95, yaw: -0.6 },
+    { model: 'npc_waving',  x: 29.0, y: 1.4, z: 4.8,  h: 1.95, yaw: -1.5 },
+
+    // Real Stylized Palms, Oaks, Apple Trees, Flowering Bushes, Flowers & Mushrooms!
+    { model: 'tree_palm_mature',  x: -10.5, y: 0,    z: 16.5, h: 6.8, yaw: 0.4 },
+    { model: 'tree_palm_leaning', x: 10.5,  y: 0,    z: 16.5, h: 6.6, yaw: 1.9 },
+    { model: 'tree_palm_mature',  x: -12.5, y: 0,    z: 4.2,  h: 6.4, yaw: 2.6 },
+    { model: 'tree_palm_leaning', x: 12.8,  y: 0,    z: -0.8, h: 6.8, yaw: 0.9 },
+    { model: 'tree_palm_mature',  x: 32.8,  y: 1.4,  z: 11.4, h: 6.8, yaw: 1.2 },
+    { model: 'tree_palm_leaning', x: 25.8,  y: 1.4,  z: 1.4,  h: 6.2, yaw: 3.1 },
+    { model: 'tree_palm_mature',  x: -23.5, y: 10.5, z: -13.2, h: 5.5, yaw: 0.7 },
+    { model: 'tree_oak_mature',   x: -16.8, y: 0,    z: 27.5, h: 6.4, yaw: 0.2 },
+    { model: 'tree_oak_mature',   x: 15.2,  y: 0,    z: 26.8, h: 6.2, yaw: 1.5 },
+    { model: 'tree_apple',        x: 14.4,  y: 0,    z: -7.5, h: 5.6, yaw: 2.1 },
+    { model: 'tree_apple',        x: -17.2, y: 10.5, z: -6.8, h: 4.8, yaw: 0.8 },
+    { model: 'tree_oak_mature',   x: -11.0, y: 2.4,  z: -24.0, h: 4.6, yaw: 0.5 },
+    { model: 'tree_apple',        x: 10.8,  y: 5.0,  z: -24.8, h: 4.4, yaw: 1.4 },
+
+    { model: 'bush_flowering_real', x: -5.4, y: 0,    z: 18.0, h: 1.35, yaw: 0.0 },
+    { model: 'bush_flowering_real', x: 5.4,  y: 0,    z: 18.0, h: 1.35, yaw: 1.2 },
+    { model: 'bush_round_real',     x: -9.2, y: 0,    z: 13.5, h: 1.25, yaw: 0.6 },
+    { model: 'bush_round_real',     x: 9.2,  y: 0,    z: 13.5, h: 1.25, yaw: 2.1 },
+    { model: 'bush_flowering_real', x: 28.0, y: 1.4,  z: 12.2, h: 1.3,  yaw: 0.4 },
+    { model: 'bush_flowering_real', x: -22.5, y: 10.5, z: -6.2, h: 1.25, yaw: 2.0 },
+    { model: 'flowers_red',         x: -6.4, y: 0.0,  z: 14.5, h: 0.65, yaw: 0.4 },
+    { model: 'flowers_yellow',      x: 6.4,  y: 0.0,  z: 14.5, h: 0.65, yaw: 1.8 },
+    { model: 'flowers_red',         x: 2.8,  y: 0.0,  z: 14.8, h: 0.6,  yaw: 2.2 },
+    { model: 'flowers_yellow',      x: -2.8, y: 0.0,  z: 14.8, h: 0.6,  yaw: 0.9 },
+    { model: 'grass_tuft',          x: -8.0, y: 0.0,  z: 8.5,  h: 0.75, yaw: 0.3 },
+    { model: 'grass_tuft',          x: 8.2,  y: 0.0,  z: 8.5,  h: 0.75, yaw: 1.6 },
+    { model: 'mushrooms',           x: -14.8, y: 0.0, z: 7.5,  h: 0.75, yaw: 0.8 },
+    { model: 'mushrooms',           x: -19.2, y: 10.5, z: -13.4, h: 0.75, yaw: 1.9 },
+
+    // Real 3D Park Lamps & Benches!
+    { model: 'park_lamp_real',  x: -7.5, y: 0,    z: 12.8, h: 4.6, yaw: 0 },
+    { model: 'park_lamp_real',  x: 7.5,  y: 0,    z: 12.8, h: 4.6, yaw: 0 },
+    { model: 'park_lamp_real',  x: -4.2, y: 13.5, z: -15.2, h: 4.2, yaw: 0.4 },
+    { model: 'park_lamp_real',  x: 4.2,  y: 13.5, z: -15.2, h: 4.2, yaw: -0.4 },
+    { model: 'park_bench_real', x: -6.8, y: 0,    z: -2.0, h: 1.05, yaw: Math.PI * 0.5 },
+    { model: 'park_bench_real', x: 6.8,  y: 0,    z: -2.0, h: 1.05, yaw: -Math.PI * 0.5 },
+    { model: 'park_bench_real', x: 31.8, y: 1.4,  z: 2.2,  h: 1.05, yaw: -0.5 },
+
+    // Crisp pure-white clouds floating around island & beneath Sky Island
     { model: 'q_cloud_1', x: -20.0, y: 8.6,  z: -10.0, h: 3.4, yaw: 0.3, cloud: true },
     { model: 'q_cloud_2', x: -24.0, y: 9.0,  z: -8.0,  h: 2.9, yaw: 1.2, cloud: true },
     { model: 'q_cloud_3', x: -16.0, y: 8.9,  z: -12.0, h: 3.0, yaw: 2.4, cloud: true },
