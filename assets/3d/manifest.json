@@ -1,52 +1,158 @@
 {
+  "env": {
+    "sunset_hdri": "assets/3d/env/venice_sunset_1k.hdr"
+  },
+  "pbr": {
+    "asphalt": {
+      "diff": "assets/3d/textures/asphalt_diff.jpg",
+      "nor": "assets/3d/textures/asphalt_nor.jpg",
+      "rough": "assets/3d/textures/asphalt_rough.jpg"
+    },
+    "pavement": {
+      "diff": "assets/3d/textures/pavement_diff.jpg",
+      "nor": "assets/3d/textures/pavement_nor.jpg",
+      "rough": "assets/3d/textures/pavement_rough.jpg"
+    },
+    "brick": {
+      "diff": "assets/3d/textures/brick_diff.jpg",
+      "nor": "assets/3d/textures/brick_nor.jpg",
+      "rough": "assets/3d/textures/brick_rough.jpg"
+    },
+    "wood": {
+      "diff": "assets/3d/textures/wood_diff.jpg",
+      "nor": "assets/3d/textures/wood_nor.jpg",
+      "rough": "assets/3d/textures/wood_rough.jpg"
+    }
+  },
+  "textures": {
+    "cobblestone": "assets/3d/textures/cobblestone_albedo.png",
+    "grass": "assets/3d/textures/grass_albedo.png",
+    "brick": "assets/3d/textures/brick_albedo.png",
+    "wood_planks": "assets/3d/textures/wood_planks_albedo.png"
+  },
   "models": {
+    "bldg_balcony": {
+      "path": "assets/3d/models/bldg_balcony.glb"
+    },
+    "bldg_shop": {
+      "path": "assets/3d/models/bldg_shop.glb"
+    },
+    "bldg_columns": {
+      "path": "assets/3d/models/bldg_columns.glb"
+    },
+    "bldg_corner": {
+      "path": "assets/3d/models/bldg_corner.glb"
+    },
+    "bldg_tall": {
+      "path": "assets/3d/models/bldg_tall.glb"
+    },
+    "house_1": {
+      "path": "assets/3d/models/house_1.glb"
+    },
+    "house_2": {
+      "path": "assets/3d/models/house_2.glb"
+    },
+    "q_lamp_double": {
+      "path": "assets/3d/models/q_lamp_double.glb"
+    },
+    "q_lamp_single": {
+      "path": "assets/3d/models/q_lamp_single.glb"
+    },
+    "q_traffic_light": {
+      "path": "assets/3d/models/q_traffic_light.glb"
+    },
+    "q_sign_stop": {
+      "path": "assets/3d/models/q_sign_stop.glb"
+    },
+    "q_sign_nopark": {
+      "path": "assets/3d/models/q_sign_nopark.glb"
+    },
+    "q_palm_1": {
+      "path": "assets/3d/models/q_palm_1.glb"
+    },
+    "q_palm_2": {
+      "path": "assets/3d/models/q_palm_2.glb"
+    },
+    "q_tree_1": {
+      "path": "assets/3d/models/q_tree_1.glb"
+    },
+    "q_tree_2": {
+      "path": "assets/3d/models/q_tree_2.glb"
+    },
+    "q_bush_1": {
+      "path": "assets/3d/models/q_bush_1.glb"
+    },
+    "q_bush_2": {
+      "path": "assets/3d/models/q_bush_2.glb"
+    },
+    "q_rock_1": {
+      "path": "assets/3d/models/q_rock_1.glb"
+    },
+    "q_cloud_1": {
+      "path": "assets/3d/models/q_cloud_1.glb"
+    },
+    "q_cloud_2": {
+      "path": "assets/3d/models/q_cloud_2.glb"
+    },
+    "q_cloud_3": {
+      "path": "assets/3d/models/q_cloud_3.glb"
+    },
+    "q_arrow_side": {
+      "path": "assets/3d/models/q_arrow_side.glb"
+    },
+    "q_crate": {
+      "path": "assets/3d/models/q_crate.glb"
+    },
+    "trash_can_broken": {
+      "path": "assets/3d/models/trash_can_broken.glb"
+    },
+    "trash_can_open": {
+      "path": "assets/3d/models/trash_can_open.glb"
+    },
+    "trash_can_red": {
+      "path": "assets/3d/models/trash_can_red.glb"
+    },
+    "trash_gascan": {
+      "path": "assets/3d/models/trash_gascan.glb"
+    },
+    "trash_battery": {
+      "path": "assets/3d/models/trash_battery.glb"
+    },
+    "trash_bag": {
+      "path": "assets/3d/models/trash_bag.glb"
+    },
+    "soda_can": {
+      "path": "assets/3d/models/soda_can.glb"
+    },
+    "pet_bottle": {
+      "path": "assets/3d/models/pet_bottle.glb"
+    },
+    "glass_bottle": {
+      "path": "assets/3d/models/glass_bottle.glb"
+    },
+    "paper_box": {
+      "path": "assets/3d/models/paper_box.glb"
+    },
+    "recycle_bin": {
+      "path": "assets/3d/models/recycle_bin.glb"
+    },
     "enemy_dustball": {
-      "path": "assets/3d/models/enemy_dustball.glb",
-      "size": [
-        0.959,
-        0.96,
-        0.991
-      ]
+      "path": "assets/3d/models/enemy_dustball.glb"
     },
     "enemy_imp": {
-      "path": "assets/3d/models/enemy_imp.glb",
-      "size": [
-        1.223,
-        1.218,
-        0.693
-      ]
+      "path": "assets/3d/models/enemy_imp.glb"
     },
     "enemy_smog": {
-      "path": "assets/3d/models/enemy_smog.glb",
-      "size": [
-        1.034,
-        0.83,
-        0.729
-      ]
-    },
-    "dirt_pile": {
-      "path": "assets/3d/models/dirt_pile.glb",
-      "size": [
-        0.952,
-        0.422,
-        0.653
-      ]
+      "path": "assets/3d/models/enemy_smog.glb"
     },
     "barreira_tower": {
-      "path": "assets/3d/models/barreira_tower.glb",
-      "size": [
-        7.861,
-        9.22,
-        3.18
-      ]
+      "path": "assets/3d/models/barreira_tower.glb"
     },
     "goal_portal": {
-      "path": "assets/3d/models/goal_portal.glb",
-      "size": [
-        3.7,
-        4.782,
-        0.57
-      ]
+      "path": "assets/3d/models/goal_portal.glb"
+    },
+    "dirt_pile": {
+      "path": "assets/3d/models/dirt_pile.glb"
     },
     "palm_tree": {
       "path": "assets/3d/models/palm_tree.glb"
@@ -72,15 +178,20 @@
     "bench": {
       "path": "assets/3d/models/bench.glb"
     },
-    "recycle_bin": {
-      "path": "assets/3d/models/recycle_bin.glb"
+    "trash_cluster_1": {
+      "path": "assets/3d/models/trash_cluster_1.glb"
+    },
+    "trash_cluster_2": {
+      "path": "assets/3d/models/trash_cluster_2.glb"
+    },
+    "trash_cluster_3": {
+      "path": "assets/3d/models/trash_cluster_3.glb"
+    },
+    "trash_cluster_4": {
+      "path": "assets/3d/models/trash_cluster_4.glb"
+    },
+    "trash_cluster_5": {
+      "path": "assets/3d/models/trash_cluster_5.glb"
     }
-  },
-  "textures": {
-    "cobblestone": "assets/3d/textures/cobblestone_albedo.png",
-    "grass": "assets/3d/textures/grass_albedo.png",
-    "brick": "assets/3d/textures/brick_albedo.png",
-    "clay_roof": "assets/3d/textures/clay_roof_albedo.png",
-    "wood_planks": "assets/3d/textures/wood_planks_albedo.png"
   }
 }

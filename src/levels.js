@@ -18,7 +18,7 @@ export const STAGES = [
     subtitle: 'Parnamirim — Rumo ao Ponto Limpo',
     skyTheme: 'sunset',
     width: 3950,
-    spawn: { x: 110, y: 400 },
+    spawn: { x: 110, y: 520 },
     goal: { x: 3680, y: 520 },
     solids: [
       // GroundA -> SlopeApproach -> GroundB -> GroundC -> GroundD (honors main.scn)

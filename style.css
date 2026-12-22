@@ -228,7 +228,7 @@ html, body {
   margin-right: 3px;
 }
 
-/* Overlays */
+/* Title overlay lets the live golden-hour 2.5D Parnamirim diorama shine! */
 .overlay {
   position: fixed;
   inset: 0;
@@ -237,8 +237,41 @@ html, body {
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: radial-gradient(circle at 50% 40%, rgba(14, 28, 52, 0.45), rgba(6, 12, 24, 0.78));
-  backdrop-filter: blur(5px);
+  background: linear-gradient(180deg, rgba(8, 16, 32, 0.22) 0%, rgba(8, 16, 32, 0.42) 60%, rgba(6, 12, 24, 0.64) 100%);
+  backdrop-filter: blur(2px);
+}
+
+/* Floating Nintendo-style score/clean popups */
+.popup-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 18;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fx-popup {
+  position: absolute;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #fff6a8;
+  text-shadow: 0 2px 0 #1b2806, 0 0 12px rgba(142, 255, 26, 0.85);
+  transform: translate(-50%, -50%);
+  animation: popupRise 0.82s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+  white-space: nowrap;
+}
+
+.fx-popup.is-enemy {
+  color: #ffe26a;
+  font-size: 19px;
+  text-shadow: 0 2px 0 #3a1a00, 0 0 14px rgba(255, 168, 0, 0.9);
+}
+
+@keyframes popupRise {
+  0%   { opacity: 0; transform: translate(-50%, -30%) scale(0.65); }
+  18%  { opacity: 1; transform: translate(-50%, -65%) scale(1.16); }
+  100% { opacity: 0; transform: translate(-50%, -155%) scale(0.92); }
 }
 
 .overlay.is-hidden {

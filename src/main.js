@@ -57,6 +57,19 @@ function fmtTime(sec) {
   return `${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 }
 
+function spawnPopup(wx, wy, text, isEnemy = false) {
+  const layer = $('popup-layer');
+  if (!layer) return;
+  const pt = renderer.projectToScreen(wx, wy);
+  const el = document.createElement('div');
+  el.className = 'fx-popup' + (isEnemy ? ' is-enemy' : '');
+  el.textContent = text;
+  el.style.left = `${pt.x}px`;
+  el.style.top = `${pt.y}px`;
+  layer.appendChild(el);
+  setTimeout(() => el.remove(), 860);
+}
+
 function onGameEvent(type, payload = {}) {
   const wx = toWorldX(payload.x ?? sim.player.x);
   const wy = toWorldY(payload.y ?? sim.player.y);
@@ -66,8 +79,8 @@ function onGameEvent(type, payload = {}) {
       renderer.emitBurst(wx, wy, 8, 0xe8f5d8, 2.8);
       break;
     case 'sweep':
-      sound.playSweep(payload.hit || 1);
-      renderer.emitBurst(wx, wy, payload.hit === 3 ? 16 : 8, payload.hit === 3 ? 0xffd438 : 0x8eff1a, 3.8);
+      if (!payload.auto) sound.playSweep(payload.hit || 1);
+      renderer.emitBurst(wx, wy, payload.hit === 3 ? 16 : 6, payload.hit === 3 ? 0xffd438 : 0x8eff1a, payload.auto ? 2.8 : 3.8);
       break;
     case 'spin':
       sound.playSpinDash();
@@ -76,22 +89,27 @@ function onGameEvent(type, payload = {}) {
     case 'dive_land':
       sound.playSweep(3);
       renderer.emitBurst(wx, wy, 20, 0xffd438, 5.2);
+      spawnPopup(wx, wy + 1.2, 'MERGULHO!', true);
       break;
     case 'pogo':
       sound.playPogo();
       renderer.emitBurst(wx, wy, 12, 0x8eff1a, 4.0);
+      spawnPopup(wx, wy + 1.1, 'POGO!');
       break;
     case 'clean':
       sound.playClean(payload.combo);
       renderer.emitBurst(wx, wy, 12, 0xffd438, 3.6);
+      spawnPopup(wx, wy + 0.85, payload.combo >= 3 ? `LIMPO! ${payload.combo}×` : '+120 LIMPO!');
       break;
     case 'enemy_hit':
       sound.playEnemyHit();
       renderer.emitBurst(wx, wy, 18, 0xe87a24, 5.0);
+      spawnPopup(wx, wy + 1.2, `VARRIDO! ${payload.combo}×`, true);
       break;
     case 'super':
       sound.playSuper();
       renderer.emitBurst(wx, wy, 40, 0xffd438, 8.2);
+      spawnPopup(wx, wy + 1.6, 'SUPER LIMPEZA!', true);
       break;
     case 'hurt':
       sound.playHurt();

@@ -6,10 +6,15 @@ Jogo de ação e plataforma **2.5D** pelas ruas de **Parnamirim (RN)** até a **
 
 **[Abrir o jogo no navegador](https://marxb50.github.io/jogo-varredor/)**
 
-## Novidades do Remaster 2.5D
+## Novidades do Remaster 2.5D (Visual Switch 2)
 
-- **Gari 3D completo com esqueleto (50 ossos)** e 13 animações (`Idle`, `Walk`, `Run`, `Sweep1`, `Sweep2`, `SweepHeavy`, `SpinDash`, `Jump`, `Fall`, `WallRun`, `Pogo`, `Slide`, `Celebrate`).
-- **Visual 2.5D em WebGL (Three.js r174 offline)**: pôr do sol em Parnamirim, **Barreira do Inferno (CLBI)** no horizonte, casas coloniais, coqueiros, iluminação com sombras suaves, partículas de folhas/faíscas e rastros luminosos neon-limão/dourado nas varridas.
+- **Vassoura 100% travada na mão direita (`Hand.R`)**: dedos fechados segurando firme o cabo em todas as **14 animações** (incluindo a nova `AutoSweepRun`), zero flutuação!
+- **Varrida automática ao correr e pular**: basta se mover pelas ruas para varrer lixos e inimigos automaticamente com rastros neon-limão/dourado e popups (`LIMPO!`, `COMBO!`).
+- **Gráficos estilo Switch 2 (Three.js r174 WebGL offline)**:
+  - Iluminação PBR real com **HDRI Poly Haven** (`PMREMGenerator` IBL) + **UnrealBloomPass** seletivo + sombras suaves 2048px.
+  - Texturas PBR reais (`Diffuse + Normal + Roughness`) no asfalto, calçada, muros de tijolo e plataformas de madeira.
+  - **5 pilhas variadas de lixo 3D** montadas com modelos reais CC0 (sacos, garrafas PET e vidro, latas amassadas, caixas, galão, bateria e folhas).
+  - **Torre treliçada da Barreira do Inferno (CLBI)** + foguete + radar geodésico, nuvens 3D esculpidas, casas coloniais de Parnamirim, coqueiros e semáforos.
 - **Mecânicas de varrida melhoradas**:
   - **Combo de 3 varridas (`X` / `K`)** com golpe finalizador dourado e impacto (*hitstop*).
   - **Varrida automática no pulo** preservando a essência do jogo original.
