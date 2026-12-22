@@ -1,7 +1,7 @@
 {
-	"name": "Faxineiro Acrobático",
-	"short_name": "Faxineiro",
-	"description": "Ação e plataforma com vassoura pelas ruas de Parnamirim.",
+	"name": "Faxineiro Acrobático — Remaster",
+	"short_name": "Faxineiro Remaster",
+	"description": "Ação e plataforma 2.5D com vassoura pelas ruas de Parnamirim — Remaster.",
 	"start_url": "./",
 	"scope": "./",
 	"display": "fullscreen",

@@ -1,31 +1,38 @@
-# Faxineiro Acrobático
+# Faxineiro Acrobático — Remaster
 
-Jogo de ação e plataforma 2D pelas ruas de Parnamirim, feito em Godot.
+Jogo de ação e plataforma **2.5D** pelas ruas de **Parnamirim (RN)** até a **Barreira do Inferno**, protagonizado pelo **Gari 3D riggado** com o uniforme oficial do jogo original (boné azul royal, camisa verde-limão manga longa com mangas azuis e faixas refletivas prateadas, calça cargo azul com faixas refletivas, botas pretas e vassoura de palha dourada).
 
 ## Jogar
 
 **[Abrir o jogo no navegador](https://marxb50.github.io/jogo-varredor/)**
 
-No celular, use o direcional, **PULO** e **GIRO**. Tocar em **PULO** faz o salto e inicia a varrida automaticamente; correr sozinho não varre. Não há botão separado de varrida. Toque e solte **PULO** durante a preparação para um pulo curto; mantenha pressionado durante os 7,5 quadros para um salto alto. Aperte de novo no ar para o salto extra. Segure **baixo** no ar para fazer pogo. Para agarrar uma parede, segure a direção contra ela; **baixo** desce mais rápido, a direção oposta solta e **PULO** salta para longe. Depois de 1,5 segundo agarrado sem segurar baixo, **PULO** e **GIRO** saem imediatamente, sem preparação. **CIMA + direção** corre pela parede; durante a corrida, apertar a direção oposta não interrompe o movimento. No ar, **PULO** a até 45 unidades de uma parede aproxima o faxineiro e inicia um salto de parede; **GIRO sem baixo** faz o impulso de parede com direção neutra ou para longe dela. Ao correr pela parede até o topo, o faxineiro atravessa a borda em uma suspensão curta; **baixo + GIRO** mergulha e **PULO + GIRO** faz dashjump mesmo enquanto ainda sobe. Embalo forte ao tocar uma parede ou teto redireciona o movimento ao longo da superfície; segurar contra a parede mantém o agarrão. Segure **baixo** numa ladeira para deslizar. Segure **cima** ao tocar um teto para se agarrar; com embalo, **cima + direção** corre pelo teto. A tela horizontal oferece a melhor experiência.
+## Novidades do Remaster 2.5D
 
-No computador:
+- **Gari 3D completo com esqueleto (50 ossos)** e 13 animações (`Idle`, `Walk`, `Run`, `Sweep1`, `Sweep2`, `SweepHeavy`, `SpinDash`, `Jump`, `Fall`, `WallRun`, `Pogo`, `Slide`, `Celebrate`).
+- **Visual 2.5D em WebGL (Three.js r174 offline)**: pôr do sol em Parnamirim, **Barreira do Inferno (CLBI)** no horizonte, casas coloniais, coqueiros, iluminação com sombras suaves, partículas de folhas/faíscas e rastros luminosos neon-limão/dourado nas varridas.
+- **Mecânicas de varrida melhoradas**:
+  - **Combo de 3 varridas (`X` / `K`)** com golpe finalizador dourado e impacto (*hitstop*).
+  - **Varrida automática no pulo** preservando a essência do jogo original.
+  - **Giro-Dash tornado 360° (`C` / `L`)** com encadeamento duplo e **Mergulho (`↓ + C`)**.
+  - **Vassoura Pogo (`↓ + X` no ar)** para quicar em inimigos/sujeira e recarregar saltos.
+  - **Super Limpeza (`V` / `E`)** — furacão dourado quando a barra chega a 100%.
+  - **Parkour completo**: deslize em ladeiras (`↓`), corrida em paredes (`↑ + direção`) e corrida de cabeça para baixo em vigas no teto!
+- **3 fases progressivas** com ranking (`SS`, `S`, `A`, `B`) salvo localmente:
+  1. **Fase 1 — Rua da Barreira**
+  2. **Fase 2 — Ladeiras do Centro**
+  3. **Fase 3 — Grande Mutirão**
+- **3 inimigos 3D** fiéis à arte original: *Bola de Poeira*, *Diabinho do Lixo* (chapéu de jornal) e *Nuvem de Fumaça*.
+- **Carregamento ultrarrápido** (sem build pesado): muito mais leve e fluido no PC e no celular!
 
-- Setas ou A/D: mover
-- Espaço, Z ou seta para cima: toque e solte durante a preparação para o pulo curto; segure durante os 7,5 quadros da preparação para o pulo alto; aperte de novo no ar para o salto extra
-- Durante a preparação do pulo, o comando oposto freia primeiro; o salto conserva o sentido do embalo até a velocidade inverter
-- X ou K: varrer manualmente; pular também inicia a varrida automaticamente. Correr sozinho não varre
-- C: giro-dash; toque perto do fim para encadear outro
-- Embalo forte contra parede ou teto: converte o impacto em movimento ao longo da superfície; empurrar contra a parede prioriza o agarrão
-- Baixo + C enquanto cai: mergulho
-- Baixo numa ladeira inclinada: deslizar; o embalo segue no trecho plano
-- Pouse com velocidade lateral para converter a queda em embalo; use C logo ao tocar o chão para conservá-lo no giro-dash
-- Cima + direção contra uma parede: correr pela parede; apertar a direção oposta não interrompe a corrida enquanto o contato continuar
-- Contra uma parede, segure a direção para agarrar; Baixo desce mais rápido, a direção oposta solta e Espaço/Z salta para longe
-- Ao alcançar o topo correndo pela parede, a suspensão curta atravessa a borda; Baixo + C mergulha ou Pulo + C faz dashjump ainda subindo
-- Na suspensão da borda, solte CIMA e a direção de avanço; faça Baixo + C e pressione C outra vez perto do fim do dash para cancelar o hover e encadear a saída. Se houver uma parede próxima, o segundo dash vira um wall-dash
-- No ar, Espaço/Z/↑ até 45 unidades da parede: atrair e iniciar salto de parede
-- No ar, C até 45 unidades da parede: impulso de parede com direção neutra ou para longe dela
-- Ao sair pelo topo da parede ainda subindo, aperte Espaço/Z/↑ antes do ápice para o salto de parede no ar
-- Cima ao tocar um teto: agarrar; com embalo, cima + direção: correr pelo teto
-- Baixo + X no ar: pogo
-- Shift: correr
+## Controles
+
+| Ação | PC | Celular |
+|---|---|---|
+| Mover | `←` / `→` ou `A` / `D` (`Shift` corre) | Direcional |
+| Pular + varrida automática | `Espaço`, `Z` ou `↑` (2× no ar = duplo pulo) | Botão **A (PULO)** |
+| Combo de varrida 3× | `X` ou `K` | Botão **X (VARRER)** |
+| Giro-Dash tornado | `C` ou `L` (`↓ + C` = mergulho) | Botão **C (GIRO)** |
+| Vassoura Pogo | `↓ + X` no ar | `▼` + **X** no ar |
+| Parede / Teto | `↑` + direção | `▲` + direção |
+| Super Limpeza | `V` ou `E` (quando 100%) | Botão **V (SUPER)** |
+| Som / Reiniciar | `M` / `R` | Ícones no topo |

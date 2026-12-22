@@ -1,0 +1,86 @@
+{
+  "models": {
+    "enemy_dustball": {
+      "path": "assets/3d/models/enemy_dustball.glb",
+      "size": [
+        0.959,
+        0.96,
+        0.991
+      ]
+    },
+    "enemy_imp": {
+      "path": "assets/3d/models/enemy_imp.glb",
+      "size": [
+        1.223,
+        1.218,
+        0.693
+      ]
+    },
+    "enemy_smog": {
+      "path": "assets/3d/models/enemy_smog.glb",
+      "size": [
+        1.034,
+        0.83,
+        0.729
+      ]
+    },
+    "dirt_pile": {
+      "path": "assets/3d/models/dirt_pile.glb",
+      "size": [
+        0.952,
+        0.422,
+        0.653
+      ]
+    },
+    "barreira_tower": {
+      "path": "assets/3d/models/barreira_tower.glb",
+      "size": [
+        7.861,
+        9.22,
+        3.18
+      ]
+    },
+    "goal_portal": {
+      "path": "assets/3d/models/goal_portal.glb",
+      "size": [
+        3.7,
+        4.782,
+        0.57
+      ]
+    },
+    "palm_tree": {
+      "path": "assets/3d/models/palm_tree.glb"
+    },
+    "leafy_tree": {
+      "path": "assets/3d/models/leafy_tree.glb"
+    },
+    "flowering_bush": {
+      "path": "assets/3d/models/flowering_bush.glb"
+    },
+    "colonial_house_a": {
+      "path": "assets/3d/models/colonial_house_a.glb"
+    },
+    "colonial_house_b": {
+      "path": "assets/3d/models/colonial_house_b.glb"
+    },
+    "colonial_house_c": {
+      "path": "assets/3d/models/colonial_house_c.glb"
+    },
+    "street_lamp": {
+      "path": "assets/3d/models/street_lamp.glb"
+    },
+    "bench": {
+      "path": "assets/3d/models/bench.glb"
+    },
+    "recycle_bin": {
+      "path": "assets/3d/models/recycle_bin.glb"
+    }
+  },
+  "textures": {
+    "cobblestone": "assets/3d/textures/cobblestone_albedo.png",
+    "grass": "assets/3d/textures/grass_albedo.png",
+    "brick": "assets/3d/textures/brick_albedo.png",
+    "clay_roof": "assets/3d/textures/clay_roof_albedo.png",
+    "wood_planks": "assets/3d/textures/wood_planks_albedo.png"
+  }
+}

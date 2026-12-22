@@ -1,121 +1,64 @@
 (() => {
-	"use strict";
+  'use strict';
+  const touchState = { left: false, right: false, up: false, down: false, jump: false, sweep: false, spin: false, super: false };
+  const heldCount = new Map();
+  const pointerAction = new Map();
+  window.__VARREDOR_TOUCH__ = touchState;
 
-	const canvas = document.getElementById("canvas");
-	const held = new Map();
-	const pointerKeys = new Map();
-	const keyData = {
-		ArrowLeft: { action: "move_left", key: "ArrowLeft", keyCode: 37 },
-		ArrowUp: { action: "ui_up", key: "ArrowUp", keyCode: 38 },
-		ArrowRight: { action: "move_right", key: "ArrowRight", keyCode: 39 },
-		ArrowDown: { action: "move_down", key: "ArrowDown", keyCode: 40 },
-		Space: { action: "jump", key: " ", keyCode: 32 },
-		KeyX: { action: "attack", key: "x", keyCode: 88 },
-		KeyC: { action: "special_attack", key: "c", keyCode: 67 },
-	};
+  function setAct(act, down) {
+    const prev = heldCount.get(act) || 0;
+    const next = Math.max(0, prev + (down ? 1 : -1));
+    heldCount.set(act, next);
+    touchState[act] = next > 0;
+  }
 
-	function dispatchKey(code, type) {
-		const data = keyData[code];
-		if (!canvas || !data) return;
-		const isPressed = type === "keydown";
+  function releasePointer(pid) {
+    const entry = pointerAction.get(pid);
+    if (!entry) return;
+    setAct(entry.act, false);
+    entry.btn.classList.remove('is-held');
+    pointerAction.delete(pid);
+  }
 
-		if (typeof window.godotMobileInput === "function") {
-			window.godotMobileInput(data.action, isPressed);
-			canvas.focus({ preventScroll: true });
-			return;
-		}
+  document.querySelectorAll('[data-action]').forEach((btn) => {
+    const act = btn.dataset.action;
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      btn.setPointerCapture?.(e.pointerId);
+      pointerAction.set(e.pointerId, { act, btn });
+      btn.classList.add('is-held');
+      setAct(act, true);
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => {
+      btn.addEventListener(ev, (e) => {
+        e.preventDefault();
+        releasePointer(e.pointerId);
+      });
+    });
+  });
 
-		const event = new KeyboardEvent(type, {
-			key: data.key,
-			code,
-			bubbles: true,
-			cancelable: true,
-		});
+  function clearAll() {
+    Object.keys(touchState).forEach((k) => { touchState[k] = false; });
+    heldCount.clear();
+    pointerAction.clear();
+    document.querySelectorAll('.is-held').forEach((el) => el.classList.remove('is-held'));
+  }
 
-		for (const property of ["keyCode", "which"]) {
-			try {
-				Object.defineProperty(event, property, { get: () => data.keyCode });
-			} catch (_) {
-				// Modern browsers use key/code; these aliases help older Web exports.
-			}
-		}
+  window.addEventListener('blur', clearAll);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clearAll(); });
+  document.addEventListener('contextmenu', (e) => e.preventDefault());
 
-		canvas.focus({ preventScroll: true });
-		canvas.dispatchEvent(event);
-	}
-
-	function press(code) {
-		const count = held.get(code) || 0;
-		held.set(code, count + 1);
-		if (count === 0) dispatchKey(code, "keydown");
-	}
-
-	function release(code) {
-		const count = held.get(code) || 0;
-		if (count <= 1) {
-			held.delete(code);
-			dispatchKey(code, "keyup");
-		} else {
-			held.set(code, count - 1);
-		}
-	}
-
-	function releasePointer(pointerId) {
-		const state = pointerKeys.get(pointerId);
-		if (!state) return;
-		state.keys.forEach(release);
-		state.button.classList.remove("is-held");
-		pointerKeys.delete(pointerId);
-	}
-
-	document.querySelectorAll("[data-keys]").forEach((button) => {
-		button.addEventListener("pointerdown", (event) => {
-			event.preventDefault();
-			const keys = button.dataset.keys.split(",").filter(Boolean);
-			pointerKeys.set(event.pointerId, { button, keys });
-			button.classList.add("is-held");
-			button.setPointerCapture?.(event.pointerId);
-			keys.forEach(press);
-		});
-
-		for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
-			button.addEventListener(type, (event) => {
-				event.preventDefault();
-				releasePointer(event.pointerId);
-			});
-		}
-	});
-
-	function releaseAll() {
-		for (const code of held.keys()) dispatchKey(code, "keyup");
-		held.clear();
-		pointerKeys.clear();
-		document.querySelectorAll(".is-held").forEach((element) => {
-			element.classList.remove("is-held");
-		});
-	}
-
-	document.addEventListener("visibilitychange", () => {
-		if (document.hidden) releaseAll();
-	});
-	window.addEventListener("blur", releaseAll);
-	document.addEventListener("contextmenu", (event) => event.preventDefault());
-	document.addEventListener("touchmove", (event) => event.preventDefault(), { passive: false });
-
-	const fullscreenButton = document.getElementById("fullscreen-button");
-	fullscreenButton?.addEventListener("click", async () => {
-		try {
-			if (!document.fullscreenElement) {
-				await document.documentElement.requestFullscreen?.({ navigationUI: "hide" });
-				await screen.orientation?.lock?.("landscape");
-			} else {
-				await document.exitFullscreen?.();
-			}
-		} catch (_) {
-			// iOS and some embedded browsers may decline fullscreen/orientation lock.
-		}
-		canvas?.focus({ preventScroll: true });
-	});
-
-	window.addEventListener("load", () => canvas?.focus({ preventScroll: true }));
+  const fsBtn = document.getElementById('fullscreen-button');
+  fsBtn?.addEventListener('click', async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen?.({ navigationUI: 'hide' });
+        await screen.orientation?.lock?.('landscape');
+      } else {
+        await document.exitFullscreen?.();
+      }
+    } catch (_) {
+      // Optional on mobile browsers
+    }
+  });
 })();

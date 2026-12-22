@@ -1,0 +1,253 @@
+/**
+ * 3 progressive handcrafted stages for Faxineiro Acrobático — Remaster.
+ * Coordinate system: pixel-friendly 2D physics space (Y DOWN, SCALE = 1/48 in 3D).
+ * World units in 3D: wx = px / 48, wy = (GROUND_BASE_Y - py) / 48.
+ */
+
+export const GROUND_BASE_Y = 520;
+export const SCALE = 1 / 48;
+
+export const toWorldX = (px) => px * SCALE;
+export const toWorldY = (py) => (GROUND_BASE_Y - py) * SCALE;
+
+export const STAGES = [
+  {
+    id: 0,
+    code: 'FASE 1',
+    name: 'Rua da Barreira',
+    subtitle: 'Parnamirim — Rumo ao Ponto Limpo',
+    skyTheme: 'sunset',
+    width: 3950,
+    spawn: { x: 110, y: 400 },
+    goal: { x: 3680, y: 520 },
+    solids: [
+      // GroundA -> SlopeApproach -> GroundB -> GroundC -> GroundD (honors main.scn)
+      { x: -120, y: 520, w: 920, h: 360, kind: 'road' },
+      { x: 1180, y: 400, w: 560, h: 480, kind: 'road' },
+      { x: 1920, y: 520, w: 720, h: 360, kind: 'road' },
+      { x: 2800, y: 520, w: 1280, h: 360, kind: 'road' },
+      // WallBarrierA & B (for wall-run, cling, magnetic wall-jump)
+      { x: 1760, y: 180, w: 56, h: 300, kind: 'wall', accent: '#8EFF1A' },
+      { x: 2560, y: 200, w: 56, h: 320, kind: 'wall', accent: '#22D3EE' },
+      // CeilingBeamA & B (hold UP to cling & ceiling-run upside down!)
+      { x: 2010, y: 175, w: 360, h: 42, kind: 'ceiling' },
+      { x: 2920, y: 195, w: 380, h: 42, kind: 'ceiling' },
+    ],
+    slopes: [
+      // Inclined boost ramp from GroundA up to GroundB
+      { x1: 800, y1: 520, x2: 1180, y2: 400 },
+    ],
+    platforms: [
+      // Floating one-way ledges
+      { x: 340, y: 390, w: 175 },
+      { x: 560, y: 310, w: 165 },
+      { x: 1320, y: 270, w: 180 },
+      { x: 1555, y: 215, w: 160 },
+      { x: 2290, y: 390, w: 170 },
+      { x: 2660, y: 380, w: 160 },
+      { x: 3120, y: 380, w: 200 },
+      { x: 3360, y: 310, w: 160 },
+    ],
+    dirt: [
+      // GroundA opener trail
+      { x: 230, y: 520, surf: 'floor' },
+      { x: 300, y: 520, surf: 'floor' },
+      { x: 425, y: 390, surf: 'floor' },
+      { x: 640, y: 310, surf: 'floor' },
+      { x: 700, y: 520, surf: 'floor' },
+      // Boost slope trail
+      { x: 910, y: 485, surf: 'slope', ang: Math.atan2(-120, 380) },
+      { x: 1020, y: 450, surf: 'slope', ang: Math.atan2(-120, 380) },
+      { x: 1125, y: 417, surf: 'slope', ang: Math.atan2(-120, 380) },
+      // GroundB & elevated platforms
+      { x: 1290, y: 400, surf: 'floor' },
+      { x: 1410, y: 270, surf: 'floor' },
+      { x: 1630, y: 215, surf: 'floor' },
+      { x: 1680, y: 400, surf: 'floor' },
+      // WallBarrierA grime
+      { x: 1760, y: 330, surf: 'wall_left' },
+      { x: 1760, y: 250, surf: 'wall_left' },
+      // CeilingBeamA upside-down grime!
+      { x: 2110, y: 217, surf: 'ceiling' },
+      { x: 2230, y: 217, surf: 'ceiling' },
+      // GroundC & WallB
+      { x: 2050, y: 520, surf: 'floor' },
+      { x: 2375, y: 390, surf: 'floor' },
+      { x: 2560, y: 390, surf: 'wall_left' },
+      { x: 2560, y: 290, surf: 'wall_left' },
+      // Final stretch
+      { x: 2960, y: 520, surf: 'floor' },
+      { x: 3090, y: 237, surf: 'ceiling' },
+      { x: 3220, y: 380, surf: 'floor' },
+      { x: 3440, y: 310, surf: 'floor' },
+      { x: 3540, y: 520, surf: 'floor' },
+    ],
+    enemies: [
+      { type: 'dustball', x: 560, y: 520, patrol: 120, speed: 95 },
+      { type: 'imp', x: 1450, y: 400, patrol: 150, speed: 115 },
+      { type: 'smog', x: 2190, y: 320, patrol: 120, speed: 85, bob: 24 },
+      { type: 'dustball', x: 3180, y: 520, patrol: 170, speed: 120 },
+      { type: 'imp', x: 3430, y: 520, patrol: 90, speed: 110 },
+    ],
+  },
+  {
+    id: 1,
+    code: 'FASE 2',
+    name: 'Ladeiras do Centro',
+    subtitle: 'Deslizes, Pogo e Corrida nas Paredes',
+    skyTheme: 'golden',
+    width: 4450,
+    spawn: { x: 110, y: 300 },
+    goal: { x: 4200, y: 460 },
+    solids: [
+      { x: -120, y: 400, w: 460, h: 480, kind: 'road' },
+      { x: 780, y: 560, w: 540, h: 320, kind: 'road' },
+      { x: 1520, y: 440, w: 660, h: 440, kind: 'road' },
+      { x: 2580, y: 560, w: 640, h: 320, kind: 'road' },
+      { x: 3680, y: 460, w: 860, h: 420, kind: 'road' },
+      // Vertical wall-run shaft pair
+      { x: 1360, y: 120, w: 58, h: 390, kind: 'wall', accent: '#8EFF1A' },
+      { x: 2280, y: 130, w: 58, h: 360, kind: 'wall', accent: '#FFD438' },
+      { x: 2440, y: 150, w: 58, h: 350, kind: 'wall', accent: '#22D3EE' },
+      { x: 3420, y: 110, w: 58, h: 350, kind: 'wall', accent: '#8EFF1A' },
+      // Ceiling sweep runs
+      { x: 1620, y: 160, w: 420, h: 42, kind: 'ceiling' },
+      { x: 2710, y: 180, w: 430, h: 42, kind: 'ceiling' },
+    ],
+    slopes: [
+      // Long thrilling downhill slide ramp!
+      { x1: 340, y1: 400, x2: 780, y2: 560 },
+      { x1: 3220, y1: 560, x2: 3680, y2: 460 },
+    ],
+    platforms: [
+      { x: 890, y: 410, w: 180 },
+      { x: 1090, y: 310, w: 170 },
+      { x: 1700, y: 325, w: 180 },
+      { x: 1940, y: 275, w: 160 },
+      { x: 2660, y: 410, w: 170 },
+      { x: 2940, y: 350, w: 180 },
+      { x: 3780, y: 330, w: 180 },
+    ],
+    dirt: [
+      { x: 210, y: 400, surf: 'floor' },
+      { x: 430, y: 433, surf: 'slope', ang: Math.atan2(160, 440) },
+      { x: 540, y: 473, surf: 'slope', ang: Math.atan2(160, 440) },
+      { x: 650, y: 513, surf: 'slope', ang: Math.atan2(160, 440) },
+      { x: 745, y: 547, surf: 'slope', ang: Math.atan2(160, 440) },
+      { x: 960, y: 410, surf: 'floor' },
+      { x: 1170, y: 310, surf: 'floor' },
+      { x: 1050, y: 560, surf: 'floor' },
+      { x: 1360, y: 370, surf: 'wall_left' },
+      { x: 1360, y: 260, surf: 'wall_left' },
+      { x: 1730, y: 202, surf: 'ceiling' },
+      { x: 1880, y: 202, surf: 'ceiling' },
+      { x: 1790, y: 325, surf: 'floor' },
+      { x: 2020, y: 275, surf: 'floor' },
+      { x: 2280, y: 320, surf: 'wall_left' },
+      { x: 2440, y: 310, surf: 'wall_left' },
+      { x: 2760, y: 222, surf: 'ceiling' },
+      { x: 2940, y: 222, surf: 'ceiling' },
+      { x: 2740, y: 410, surf: 'floor' },
+      { x: 3030, y: 350, surf: 'floor' },
+      { x: 3320, y: 538, surf: 'slope', ang: Math.atan2(-100, 460) },
+      { x: 3510, y: 497, surf: 'slope', ang: Math.atan2(-100, 460) },
+      { x: 3420, y: 260, surf: 'wall_left' },
+      { x: 3860, y: 330, surf: 'floor' },
+      { x: 4000, y: 460, surf: 'floor' },
+    ],
+    enemies: [
+      { type: 'dustball', x: 1020, y: 560, patrol: 160, speed: 125 },
+      { type: 'smog', x: 1470, y: 290, patrol: 70, speed: 80, bob: 35 },
+      { type: 'imp', x: 1820, y: 440, patrol: 180, speed: 130 },
+      { type: 'smog', x: 2370, y: 320, patrol: 45, speed: 70, bob: 42 },
+      { type: 'dustball', x: 2860, y: 560, patrol: 180, speed: 135 },
+      { type: 'smog', x: 3280, y: 360, patrol: 90, speed: 95, bob: 28 },
+      { type: 'imp', x: 3920, y: 460, patrol: 140, speed: 125 },
+    ],
+  },
+  {
+    id: 2,
+    code: 'FASE 3',
+    name: 'Grande Mutirão',
+    subtitle: 'Orla ao Entardecer — Desafio Acrobático',
+    skyTheme: 'twilight',
+    width: 4850,
+    spawn: { x: 110, y: 360 },
+    goal: { x: 4580, y: 460 },
+    solids: [
+      { x: -120, y: 460, w: 480, h: 420, kind: 'road' },
+      { x: 760, y: 560, w: 420, h: 320, kind: 'road' },
+      { x: 1580, y: 420, w: 500, h: 460, kind: 'road' },
+      { x: 2480, y: 560, w: 680, h: 320, kind: 'road' },
+      { x: 3520, y: 460, w: 560, h: 420, kind: 'road' },
+      { x: 4240, y: 460, w: 720, h: 420, kind: 'road' },
+      // Gauntlet parkour walls
+      { x: 1280, y: 140, w: 58, h: 380, kind: 'wall', accent: '#FFD438' },
+      { x: 2220, y: 110, w: 58, h: 400, kind: 'wall', accent: '#8EFF1A' },
+      { x: 2370, y: 130, w: 58, h: 380, kind: 'wall', accent: '#22D3EE' },
+      { x: 3280, y: 120, w: 58, h: 400, kind: 'wall', accent: '#8EFF1A' },
+      { x: 4080, y: 150, w: 58, h: 260, kind: 'wall', accent: '#FFD438' },
+      // Ceiling runs
+      { x: 840, y: 185, w: 340, h: 42, kind: 'ceiling' },
+      { x: 1650, y: 150, w: 380, h: 42, kind: 'ceiling' },
+      { x: 2640, y: 165, w: 420, h: 42, kind: 'ceiling' },
+      { x: 3600, y: 175, w: 380, h: 42, kind: 'ceiling' },
+    ],
+    slopes: [
+      { x1: 360, y1: 460, x2: 760, y2: 560 },
+      { x1: 2080, y1: 420, x2: 2480, y2: 560 },
+    ],
+    platforms: [
+      { x: 470, y: 310, w: 160 },
+      { x: 960, y: 390, w: 165 },
+      { x: 1400, y: 310, w: 150 },
+      { x: 1740, y: 300, w: 170 },
+      { x: 2620, y: 390, w: 160 },
+      { x: 2880, y: 310, w: 170 },
+      { x: 3650, y: 340, w: 170 },
+      { x: 3880, y: 280, w: 155 },
+      { x: 4320, y: 340, w: 170 },
+    ],
+    dirt: [
+      { x: 220, y: 460, surf: 'floor' },
+      { x: 460, y: 485, surf: 'slope', ang: Math.atan2(100, 400) },
+      { x: 640, y: 530, surf: 'slope', ang: Math.atan2(100, 400) },
+      { x: 550, y: 310, surf: 'floor' },
+      { x: 940, y: 227, surf: 'ceiling' },
+      { x: 1080, y: 227, surf: 'ceiling' },
+      { x: 1040, y: 390, surf: 'floor' },
+      { x: 1280, y: 370, surf: 'wall_left' },
+      { x: 1280, y: 250, surf: 'wall_left' },
+      { x: 1475, y: 310, surf: 'floor' },
+      { x: 1730, y: 192, surf: 'ceiling' },
+      { x: 1910, y: 192, surf: 'ceiling' },
+      { x: 1820, y: 300, surf: 'floor' },
+      { x: 2220, y: 320, surf: 'wall_left' },
+      { x: 2370, y: 280, surf: 'wall_left' },
+      { x: 2740, y: 207, surf: 'ceiling' },
+      { x: 2940, y: 207, surf: 'ceiling' },
+      { x: 2700, y: 390, surf: 'floor' },
+      { x: 2960, y: 310, surf: 'floor' },
+      { x: 3280, y: 330, surf: 'wall_left' },
+      { x: 3280, y: 210, surf: 'wall_left' },
+      { x: 3720, y: 217, surf: 'ceiling' },
+      { x: 3870, y: 217, surf: 'ceiling' },
+      { x: 3730, y: 340, surf: 'floor' },
+      { x: 3955, y: 280, surf: 'floor' },
+      { x: 4080, y: 270, surf: 'wall_left' },
+      { x: 4400, y: 340, surf: 'floor' },
+      { x: 4430, y: 460, surf: 'floor' },
+    ],
+    enemies: [
+      { type: 'dustball', x: 960, y: 560, patrol: 150, speed: 135 },
+      { type: 'smog', x: 1380, y: 260, patrol: 65, speed: 95, bob: 30 },
+      { type: 'imp', x: 1790, y: 420, patrol: 160, speed: 140 },
+      { type: 'smog', x: 2160, y: 280, patrol: 60, speed: 95, bob: 34 },
+      { type: 'dustball', x: 2740, y: 560, patrol: 180, speed: 145 },
+      { type: 'imp', x: 2980, y: 560, patrol: 130, speed: 135 },
+      { type: 'smog', x: 3420, y: 310, patrol: 60, speed: 90, bob: 40 },
+      { type: 'dustball', x: 3760, y: 460, patrol: 170, speed: 145 },
+      { type: 'imp', x: 4380, y: 460, patrol: 120, speed: 130 },
+    ],
+  },
+];

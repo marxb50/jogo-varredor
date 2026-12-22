@@ -1,264 +1,169 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>Faxineiro Acrobático</title>
-		<style>
-html, body, #canvas {
-	margin: 0;
-	padding: 0;
-	border: 0;
-}
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover" />
+  <title>Faxineiro Acrobático — Remaster</title>
+  <meta name="description" content="Faxineiro Acrobático — Remaster em 2.5D pelas ruas de Parnamirim com Gari 3D riggado e novas mecânicas de varrida." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="index.icon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mobile.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="webglCanvas" aria-label="Faxineiro Acrobático 2.5D"></canvas>
 
-body {
-	color: white;
-	background-color: black;
-	overflow: hidden;
-	touch-action: none;
-}
+    <!-- HUD -->
+    <header class="hud-bar" id="hud" aria-live="polite">
+      <div class="hud-group hud-left">
+        <div class="brand-badge">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div>
+            <strong>FAXINEIRO ACROBÁTICO</strong>
+            <small id="stage-label">FASE 1 • RUA DA BARREIRA — REMASTER</small>
+          </div>
+        </div>
+        <div class="meter-card">
+          <div class="meter-head">
+            <span>LIMPEZA</span>
+            <strong id="clean-pct">0%</strong>
+          </div>
+          <div class="meter-track"><div class="meter-fill lime" id="clean-bar" style="width:0%"></div></div>
+        </div>
+        <div class="meter-card meter-super">
+          <div class="meter-head">
+            <span>SUPER (V)</span>
+            <strong id="super-pct">0%</strong>
+          </div>
+          <div class="meter-track"><div class="meter-fill gold" id="super-bar" style="width:0%"></div></div>
+        </div>
+      </div>
 
-#canvas {
-	display: block;
-}
+      <div class="hud-group hud-right">
+        <div class="stat-pill" id="combo-pill">
+          <small>COMBO</small>
+          <strong id="combo-val">0×</strong>
+        </div>
+        <div class="stat-pill">
+          <small>PONTOS</small>
+          <strong id="score-val">0</strong>
+        </div>
+        <div class="stat-pill">
+          <small>TEMPO</small>
+          <strong id="time-val">00:00</strong>
+        </div>
+        <button class="hud-btn" id="btn-mute" type="button" title="Som (M)">🔊</button>
+        <button class="hud-btn" id="btn-restart" type="button" title="Reiniciar (R)">↻</button>
+        <button class="hud-btn" id="btn-help" type="button" title="Controles">?</button>
+        <button class="hud-btn" id="fullscreen-button" type="button" title="Tela cheia">⛶</button>
+      </div>
+    </header>
 
-#canvas:focus {
-	outline: none;
-}
+    <!-- Desktop Controls Hint Strip -->
+    <div class="key-strip" id="key-strip">
+      <span><kbd>←→</kbd> Mover</span>
+      <span><kbd>Espaço</kbd> Pular + Varrer</span>
+      <span><kbd>X</kbd> Combo 3× Varrida</span>
+      <span><kbd>C</kbd> Giro-Dash</span>
+      <span><kbd>↓+X</kbd> Pogo</span>
+      <span><kbd>↓+C</kbd> Mergulho</span>
+      <span><kbd>↑+←→</kbd> Parede / Teto</span>
+      <span><kbd>V</kbd> Super Limpeza</span>
+    </div>
 
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
+    <!-- Title / Stage Select Overlay -->
+    <section class="overlay" id="title-overlay">
+      <div class="hero-card">
+        <div class="edition-tag">EDIÇÃO 2.5D • PARNAMIRIM RN</div>
+        <h1>FAXINEIRO ACROBÁTICO <span>REMASTER</span></h1>
+        <p class="hero-sub">
+          Corra pelas ruas de Parnamirim até a Barreira do Inferno com combo de varridas 3×,
+          Giro-Dash, pogo de vassoura, corrida em paredes e tetos — em 2.5D!
+        </p>
 
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
+        <div class="stage-picker" id="stage-picker">
+          <button class="stage-btn is-selected" data-stage="0" type="button">
+            <span class="st-code">FASE 1</span>
+            <strong>Rua da Barreira</strong>
+            <small>Parnamirim Clássica</small>
+            <em class="st-best" data-best="0">—</em>
+          </button>
+          <button class="stage-btn" data-stage="1" type="button">
+            <span class="st-code">FASE 2</span>
+            <strong>Ladeiras do Centro</strong>
+            <small>Deslizes &amp; Paredes</small>
+            <em class="st-best" data-best="1">—</em>
+          </button>
+          <button class="stage-btn" data-stage="2" type="button">
+            <span class="st-code">FASE 3</span>
+            <strong>Grande Mutirão</strong>
+            <small>Orla ao Entardecer</small>
+            <em class="st-best" data-best="2">—</em>
+          </button>
+        </div>
 
-#status {
-	background-color: #242424;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	visibility: hidden;
-}
+        <button class="cta-btn" id="btn-play" type="button">▶ JOGAR AGORA — REMASTER</button>
+      </div>
+    </section>
 
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
-}
+    <!-- Victory / Stage Clear Overlay -->
+    <section class="overlay is-hidden" id="clear-overlay">
+      <div class="hero-card clear-card">
+        <div class="edition-tag">FASE LIMPA!</div>
+        <h2 id="clear-title">Rua da Barreira Concluída!</h2>
+        <div class="rank-badge" id="clear-rank">S</div>
+        <div class="clear-stats">
+          <div><small>LIMPEZA</small><strong id="clear-clean">100%</strong></div>
+          <div><small>COMBO MÁX</small><strong id="clear-combo">12×</strong></div>
+          <div><small>PONTOS</small><strong id="clear-score">4200</strong></div>
+          <div><small>TEMPO</small><strong id="clear-time">00:34</strong></div>
+        </div>
+        <div class="clear-actions">
+          <button class="sec-btn" id="btn-replay" type="button">↻ Jogar de novo</button>
+          <button class="cta-btn" id="btn-next" type="button">Próxima Fase →</button>
+        </div>
+      </div>
+    </section>
 
-#status-splash.show-image--false {
-	display: none;
-}
+    <!-- Help Modal -->
+    <section class="overlay is-hidden" id="help-overlay">
+      <div class="hero-card help-card">
+        <h2>Controles — Remaster</h2>
+        <ul class="help-list">
+          <li><strong>Setas / A, D</strong>: Mover (<strong>Shift</strong> corre mais rápido)</li>
+          <li><strong>Espaço / Z / ↑</strong>: Pulo variável + varrida automática (duplo pulo no ar)</li>
+          <li><strong>X / K</strong>: Combo de varrida em 3 golpes (frente, subida e onda dourada)</li>
+          <li><strong>C / L</strong>: Giro-Dash tornado 360° (aperte perto do fim para encadear!)</li>
+          <li><strong>↓ + X (ar)</strong>: Vassoura Pogo — quica em inimigos e lixo e recarrega saltos</li>
+          <li><strong>↓ + C (ar)</strong>: Mergulho com onda radial de limpeza ao tocar o chão</li>
+          <li><strong>↓ na ladeira</strong>: Deslize em alta velocidade mantendo o embalo</li>
+          <li><strong>↑ + direção</strong>: Corre por paredes e até de cabeça para baixo em vigas!</li>
+          <li><strong>V / E</strong>: Super Limpeza quando a barra dourada chegar a 100%</li>
+        </ul>
+        <button class="cta-btn" id="btn-close-help" type="button">Entendi!</button>
+      </div>
+    </section>
 
-#status-splash.fullsize--true {
-	height: 100%;
-	width: 100%;
-	object-fit: contain;
-}
+    <!-- Mobile Touch Controls -->
+    <div class="mobile-controls" id="mobile-controls">
+      <div class="dpad" aria-label="Direção">
+        <button class="control-button dpad-up" data-action="up" type="button" aria-label="Cima">▲</button>
+        <button class="control-button dpad-left" data-action="left" type="button" aria-label="Esquerda">◀</button>
+        <span class="dpad-center" aria-hidden="true"></span>
+        <button class="control-button dpad-right" data-action="right" type="button" aria-label="Direita">▶</button>
+        <button class="control-button dpad-down" data-action="down" type="button" aria-label="Baixo">▼</button>
+      </div>
+      <div class="action-pad" aria-label="Ações">
+        <button class="control-button action-button action-super is-locked" id="btn-touch-super" data-action="super" type="button" aria-label="Super Limpeza"><strong>V</strong><small>SUPER</small></button>
+        <button class="control-button action-button action-sweep" data-action="sweep" type="button" aria-label="Varrer Combo"><strong>X</strong><small>VARRER</small></button>
+        <button class="control-button action-button action-spin" data-action="spin" type="button" aria-label="Giro Dash"><strong>C</strong><small>GIRO</small></button>
+        <button class="control-button action-button action-jump" data-action="jump" type="button" aria-label="Pular e Varrer"><strong>A</strong><small>PULO</small></button>
+      </div>
+    </div>
+  </div>
 
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
-}
-
-#status-progress, #status-notice {
-	display: none;
-}
-
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
-}
-
-#status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
-	overflow: hidden;
-	padding: 1rem;
-	text-align: center;
-	z-index: 1;
-}
-		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
-<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-
-		<!-- mobile-shell:start -->
-		<meta name="theme-color" content="#071924">
-		<meta name="description" content="Corra, pule e limpe as ruas de Parnamirim em Faxineiro Acrobático.">
-		<meta name="mobile-web-app-capable" content="yes">
-		<meta name="apple-mobile-web-app-capable" content="yes">
-		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-		<meta name="screen-orientation" content="landscape">
-		<link rel="manifest" href="manifest.webmanifest">
-		<link rel="stylesheet" href="mobile.css?v=4">
-		<!-- mobile-shell:end -->
-	</head>
-	<body>
-		<canvas id="canvas">
-			Your browser does not support the canvas tag.
-		</canvas>
-
-		<noscript>
-			Your browser does not support JavaScript.
-		</noscript>
-
-		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
-		</div>
-
-		<script src="index.js"></script>
-		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":19886220,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const GODOT_THREADS_ENABLED = false;
-const engine = new Engine(GODOT_CONFIG);
-
-(function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
-
-	let initializing = true;
-	let statusMode = '';
-
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
-	}
-
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
-		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
-	}
-
-	function displayFailureNotice(err) {
-		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
-		setStatusMode('notice');
-		initializing = false;
-	}
-
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
-	});
-
-	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
-		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
-		}
-	} else {
-		setStatusMode('progress');
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
-			},
-		}).then(() => {
-			setStatusMode('hidden');
-		}, displayFailureNotice);
-	}
-}());
-		</script>
-		<!-- mobile-hud:start -->
-		<div class="game-chrome" aria-label="Controles do jogo">
-			<div class="game-topbar">
-				<div class="game-brand">
-					<span class="brand-mark" aria-hidden="true">✦</span>
-					<span class="brand-copy">
-						<strong>FAXINEIRO ACROBÁTICO</strong>
-						<small>Parnamirim em movimento</small>
-					</span>
-				</div>
-				<button class="icon-button" id="fullscreen-button" type="button" aria-label="Ativar tela cheia">
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3Zm-2-4h2V7h3V5H5v5Zm12 7h-3v2h5v-5h-2v3ZM14 5v2h3v3h2V5h-5Z"/></svg>
-				</button>
-			</div>
-
-			<div class="rotate-hint">↻ Vire o celular para jogar melhor</div>
-
-			<div class="mobile-controls">
-				<div class="dpad" aria-label="Direção">
-					<button class="control-button dpad-up" data-keys="ArrowUp" type="button" aria-label="Cima">▲</button>
-					<button class="control-button dpad-left" data-keys="ArrowLeft" type="button" aria-label="Esquerda">◀</button>
-					<span class="dpad-center" aria-hidden="true"></span>
-					<button class="control-button dpad-right" data-keys="ArrowRight" type="button" aria-label="Direita">▶</button>
-					<button class="control-button dpad-down" data-keys="ArrowDown,KeyX" type="button" aria-label="Baixo; no ar, segure para fazer pogo">▼</button>
-				</div>
-
-				<div class="action-pad" aria-label="Ações">
-					<button class="control-button action-button action-jump" data-keys="Space" type="button" aria-label="Pular; cada salto inicia a varrida automaticamente"><strong>A</strong><small>PULO</small></button>
-					<button class="control-button action-button action-spin" data-keys="KeyC" type="button" aria-label="Golpe giratório"><strong>C</strong><small>GIRO</small></button>
-				</div>
-			</div>
-		</div>
-		<script src="mobile.js"></script>
-		<!-- mobile-hud:end -->
-	</body>
+  <script src="mobile.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
 </html>
-
