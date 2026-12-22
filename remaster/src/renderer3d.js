@@ -395,11 +395,14 @@ export class Renderer25D {
     if (!action || this.currentAnim === name) return;
     const prev = this.actions[this.currentAnim];
     const oneShot = ['Sweep1', 'Sweep2', 'SweepHeavy', 'Jump'].includes(name);
+    const isSweep = ['Sweep1', 'Sweep2', 'SweepHeavy'].includes(name);
     action.reset();
     action.setLoop(oneShot ? THREE.LoopOnce : THREE.LoopRepeat, oneShot ? 1 : Infinity);
     action.clampWhenFinished = oneShot;
-    action.fadeIn(immediate ? 0 : 0.08).play();
-    if (prev && prev !== action) prev.fadeOut(immediate ? 0 : 0.08);
+    action.timeScale = isSweep ? 1.25 : (name === 'AutoSweepRun' ? 1.15 : 1.0);
+    const fade = isSweep ? 0.05 : 0.08;
+    action.fadeIn(immediate ? 0 : fade).play();
+    if (prev && prev !== action) prev.fadeOut(immediate ? 0 : fade);
     this.currentAnim = name;
   }
 
@@ -842,6 +845,17 @@ export class Renderer25D {
     this.heroGroup.visible = p.invuln > 0 ? Math.floor(p.invuln * 18) % 2 === 0 : true;
     this.playAnim(sim.mode === 'STAGE_CLEAR' ? 'Celebrate' : p.anim, false);
     if (this.mixer) this.mixer.update(dt);
+
+    // Subtle golden broom-bristle dust/sparkles along the asphalt during active sweeps!
+    this.sweepDustTimer = (this.sweepDustTimer || 0) - dt;
+    const activelySweeping = sim.mode === 'PLAYING' && (
+      (p.onGround && p.anim === 'AutoSweepRun') || p.autoSweepBurst > 0 || p.sweepTimer > 0
+    );
+    if (activelySweeping && this.sweepDustTimer <= 0) {
+      const burst = p.sweepTimer > 0 || p.autoSweepBurst > 0;
+      this.emitBurst(hx + p.facing * 1.12, hy + 0.14, burst ? 4 : 2, burst ? 0xffe04a : 0xfff0a0, burst ? 2.6 : 1.5, 0.35);
+      this.sweepDustTimer = burst ? 0.055 : 0.12;
+    }
 
     // Contact shadow
     this.blobShadow.position.set(hx, Math.max(-0.5, hy + 0.03), this.heroGroup.position.z);

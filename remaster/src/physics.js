@@ -44,6 +44,7 @@ export class GameSimulation {
       // Automatic + Manual Sweeping
       autoSweepCooldown: 0,
       autoSweepBurst: 0,
+      autoSweepToggle: 0,
       sweepTimer: 0,
       sweepCooldown: 0,
       sweepCombo: 0,
@@ -415,7 +416,8 @@ export class GameSimulation {
         }
       }
       if (autoHit && p.autoSweepCooldown <= 0) {
-        p.autoSweepBurst = 0.24;
+        p.autoSweepBurst = 0.28;
+        p.autoSweepToggle = (p.autoSweepToggle + 1) % 2;
         p.autoSweepCooldown = 0.16;
         this.slashes.push({ x: cx, y: cy, kind: 'auto', dir: p.facing, age: 0, maxAge: 0.22 });
         this.onEvent('sweep', { x: cx, y: cy, hit: 1, dir: p.facing, auto: true });
@@ -499,15 +501,15 @@ export class GameSimulation {
       this.onEvent('victory', { x: p.x, y: p.y - 42, rank: this.rank, pct: this.getCleanPct() });
     }
 
-    // --- ANIMATION STATE (shows AutoSweepRun continuously while moving!) ---
+    // --- ANIMATION STATE (bold AutoSweepRun while moving + snappy Sweep1/Sweep2 on contact!) ---
     if (p.superTimer > 0 || p.spinTimer > 0) p.anim = 'SpinDash';
     else if (p.pogoActive) p.anim = 'Pogo';
     else if (p.sweepTimer > 0) p.anim = p.sweepCombo === 3 ? 'SweepHeavy' : (p.sweepCombo === 2 ? 'Sweep2' : 'Sweep1');
     else if (p.wallRun || p.ceilingRun) p.anim = 'WallRun';
     else if (p.sliding) p.anim = 'Slide';
     else if (!p.onGround) p.anim = p.vy < -40 ? 'Jump' : 'Fall';
+    else if (p.autoSweepBurst > 0) p.anim = p.autoSweepToggle === 0 ? 'Sweep1' : 'Sweep2';
     else if (Math.abs(p.vx) > 35) p.anim = 'AutoSweepRun';
-    else if (p.autoSweepBurst > 0) p.anim = 'Sweep1';
     else p.anim = 'Idle';
   }
 
