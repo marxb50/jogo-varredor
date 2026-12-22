@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover" />
+  <title>Colina da Barreira 64 — Faxineiro Acrobático Remaster</title>
+  <meta name="description" content="Fase aberta em 3D estilo Mario 64 com o Gari 3D, salto triplo, ground pound, 8 selos vermelhos e 3 estrelas douradas — Remaster." />
+  <link rel="icon" type="image/png" href="../index.icon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mobile.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="webglCanvas" aria-label="Colina da Barreira 64 — Mundo 3D"></canvas>
+
+    <!-- Mario 64-Inspired Top HUD -->
+    <header class="hud-bar" aria-live="polite">
+      <div class="hud-group hud-left">
+        <div class="power-card" title="Energia (8 fatias)">
+          <div class="power-wheel" id="power-wheel"><span id="hp-val">8/8</span></div>
+        </div>
+        <div class="stat-pill star-pill">
+          <small>ESTRELAS</small>
+          <strong id="star-val">0/3</strong>
+        </div>
+        <div class="stat-pill red-pill">
+          <small>SELOS</small>
+          <strong id="red-val">0/8</strong>
+        </div>
+        <div class="stat-pill lime-pill">
+          <small>LIMPEZA</small>
+          <strong id="clean-val">0%</strong>
+        </div>
+      </div>
+
+      <div class="hud-group hud-right">
+        <div class="stat-pill">
+          <small>PONTOS</small>
+          <strong id="score-val">0</strong>
+        </div>
+        <div class="stat-pill">
+          <small>TEMPO</small>
+          <strong id="time-val">00:00</strong>
+        </div>
+        <a class="hud-btn hud-ver" href="../index.html" title="Trocar versão (3D / 2.5D / 2D)">⇄</a>
+        <button class="hud-btn" id="btn-cam" type="button" title="Centralizar câmera (R)">🎥</button>
+        <button class="hud-btn" id="btn-mute" type="button" title="Som (M)">🔊</button>
+        <button class="hud-btn" id="btn-restart" type="button" title="Reiniciar">↻</button>
+        <button class="hud-btn" id="btn-help" type="button" title="Controles">?</button>
+        <button class="hud-btn" id="fullscreen-button" type="button" title="Tela cheia">⛶</button>
+      </div>
+    </header>
+
+    <div class="toast-banner" id="toast-banner" aria-live="assertive"></div>
+
+    <!-- Desktop Control Strip -->
+    <div class="key-strip">
+      <span><kbd>WASD/↑↓←→</kbd> Mover 360° (Varre Auto!)</span>
+      <span><kbd>Espaço</kbd> Pulo Triplo!</span>
+      <span><kbd>Shift/C+Espaço</kbd> Salto Longo</span>
+      <span><kbd>C/Shift (ar)</kbd> Mergulho</span>
+      <span><kbd>X</kbd> Varrida Forte</span>
+      <span><kbd>Q/E</kbd> ou Mouse Câmera</span>
+    </div>
+
+    <!-- Title Overlay -->
+    <section class="overlay" id="title-overlay">
+      <div class="hero-card">
+        <div class="edition-tag">MUNDO 3D ABERTO • ESTILO MARIO 64</div>
+        <h1>COLINA DA BARREIRA <span>64</span></h1>
+        <p class="hero-sub">
+          Explore Parnamirim em <strong>3D livre com câmera 360°</strong>! Use <strong>Salto Triplo</strong>,
+          <strong>Salto Longo</strong>, <strong>Mergulho de Vassoura</strong> e <strong>varrida automática</strong>
+          para conquistar as 3 Estrelas Douradas!
+        </p>
+
+        <div class="mission-grid">
+          <div class="mission-card">
+            <span>★ 1</span>
+            <strong>Topo da Barreira</strong>
+            <small>Escale o morro até o foguete</small>
+          </div>
+          <div class="mission-card">
+            <span>★ 2</span>
+            <strong>8 Selos Vermelhos</strong>
+            <small>Colete todos pela ilha e nuvens</small>
+          </div>
+          <div class="mission-card">
+            <span>★ 3</span>
+            <strong>Mutirão 100% Limpo</strong>
+            <small>Varra todo o lixo e inimigos</small>
+          </div>
+        </div>
+
+        <button class="cta-btn" id="btn-play" type="button">▶ EXPLORAR MUNDO 3D — REMASTER</button>
+        <div class="ver-row">
+          <a class="ver-pill" href="../remaster/index.html">✨ Remaster 2.5D</a>
+          <a class="ver-pill" href="../classico-2d/index.html">🕹️ Versão 2D Clássica</a>
+          <a class="ver-pill is-sub" href="../index.html">⇄ Menu de Versões</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Victory Overlay -->
+    <section class="overlay is-hidden" id="victory-overlay">
+      <div class="hero-card">
+        <div class="edition-tag">★ 3/3 ESTRELAS CONQUISTADAS! ★</div>
+        <h2>PARNAMIRIM <span>BRILHANDO!</span></h2>
+        <div class="clear-stats">
+          <div><small>PONTOS</small><strong id="vic-score">0</strong></div>
+          <div><small>TEMPO</small><strong id="vic-time">00:00</strong></div>
+          <div><small>LIMPEZA</small><strong id="vic-clean">100%</strong></div>
+        </div>
+        <div class="clear-actions">
+          <button class="sec-btn" id="btn-vic-continue" type="button">Continuar Explorando</button>
+          <button class="cta-btn" id="btn-vic-restart" type="button">↻ Jogar de Novo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Help Overlay -->
+    <section class="overlay is-hidden" id="help-overlay">
+      <div class="hero-card help-card">
+        <h2>Controles — Colina da Barreira 64</h2>
+        <ul class="help-list">
+          <li><strong>WASD / Setas</strong>: Correr em 360° (com <strong>varrida automática</strong>!)</li>
+          <li><strong>Espaço / Z</strong>: Pulo — encadeie 3 pulos correndo para o <strong>Salto Triplo</strong>!</li>
+          <li><strong>Correr + C/Shift + Espaço</strong>: <strong>Salto Longo</strong> acrobático</li>
+          <li><strong>C / Shift no ar</strong>: <strong>Mergulho de Vassoura</strong> (Ground Pound com onda de limpeza!)</li>
+          <li><strong>C / Shift no chão</strong>: <strong>Giro-Dash 360°</strong></li>
+          <li><strong>X / J</strong>: Combo de varrida forte 3× em área</li>
+          <li><strong>Q / E ou arrastar o mouse</strong>: Girar câmera 360° (<strong>R</strong> centraliza atrás)</li>
+        </ul>
+        <button class="cta-btn" id="btn-close-help" type="button">Entendi!</button>
+      </div>
+    </section>
+
+    <!-- Mobile Controls: Virtual 360° Analog Joystick + Action Buttons + Camera -->
+    <div class="mobile-controls" id="mobile-controls">
+      <div class="joy-zone" id="joy-zone" aria-label="Analógico 360°">
+        <div class="joy-base" id="joy-base">
+          <div class="joy-stick" id="joy-stick"></div>
+        </div>
+      </div>
+
+      <div class="cam-pad">
+        <button class="cam-btn" data-cam="left" type="button" aria-label="Girar câmera esquerda">↺</button>
+        <button class="cam-btn" data-cam="right" type="button" aria-label="Girar câmera direita">↻</button>
+      </div>
+
+      <div class="action-pad">
+        <button class="m-btn m-sweep" data-btn="sweep" type="button"><strong>X</strong><small>VARRER</small></button>
+        <button class="m-btn m-action" data-btn="action" type="button"><strong>C</strong><small>MERG.</small></button>
+        <button class="m-btn m-jump" data-btn="jump" type="button"><strong>A</strong><small>PULO</small></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="mobile.js"></script>
+  <script type="module" src="src/main3d.js"></script>
+</body>
+</html>

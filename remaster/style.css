@@ -453,6 +453,12 @@ html, body {
   color: #d8e6ff;
 }
 
+.ver-pill.is-3d {
+  background: linear-gradient(135deg, #ffd438, #ffaa16);
+  border-color: #ffe88a;
+  color: #1b1200;
+}
+
 /* Victory Card */
 .rank-badge {
   width: 84px;

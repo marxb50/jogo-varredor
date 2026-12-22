@@ -1,0 +1,65 @@
+.mobile-controls {
+  display: none;
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 25;
+  padding: 0 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+@media (pointer: coarse), (max-width: 900px) {
+  .mobile-controls { display: flex; }
+}
+
+.joy-zone {
+  width: 132px; height: 132px;
+  display: grid; place-items: center;
+  pointer-events: auto;
+  touch-action: none;
+}
+.joy-base {
+  width: 112px; height: 112px; border-radius: 50%;
+  background: rgba(8, 22, 48, 0.45);
+  border: 2.5px solid rgba(255, 255, 255, 0.42);
+  display: grid; place-items: center;
+  backdrop-filter: blur(4px);
+}
+.joy-stick {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(145deg, #ffd438, #f29d00);
+  border: 2px solid #fff7d1;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.05s linear;
+}
+
+.cam-pad {
+  display: flex; gap: 8px; margin-bottom: 10px; pointer-events: auto;
+}
+.cam-btn {
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  background: rgba(8, 22, 48, 0.58); color: #fff; font-size: 18px; font-weight: 900;
+}
+.cam-btn.is-held { background: rgba(142, 255, 26, 0.4); border-color: #8eff1a; }
+
+.action-pad {
+  display: grid;
+  grid-template-columns: repeat(2, 62px);
+  gap: 10px;
+  pointer-events: auto;
+}
+.m-btn {
+  width: 62px; height: 62px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.55);
+  color: #fff; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; line-height: 1;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+}
+.m-btn strong { font-size: 19px; font-weight: 900; }
+.m-btn small { font-size: 8px; font-weight: 800; margin-top: 2px; }
+.m-sweep { background: rgba(92, 200, 14, 0.78); }
+.m-action { background: rgba(20, 175, 210, 0.78); }
+.m-jump { background: rgba(14, 86, 216, 0.88); grid-column: 1 / span 2; justify-self: center; width: 68px; height: 68px; border-color: #8eff1a; }
+.m-btn.is-held { filter: brightness(1.22); transform: scale(0.94); }
