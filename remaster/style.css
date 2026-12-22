@@ -410,6 +410,49 @@ html, body {
   cursor: pointer;
 }
 
+.hud-version-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lime);
+  border-color: rgba(142, 255, 26, 0.45);
+}
+
+.version-switch-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ver-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(14, 86, 216, 0.34);
+  color: #f4f8ff;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.12s, border-color 0.12s, background 0.12s;
+}
+
+.ver-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--lime);
+  background: rgba(14, 86, 216, 0.56);
+}
+
+.ver-pill.is-subtle {
+  background: rgba(255, 255, 255, 0.08);
+  color: #d8e6ff;
+}
+
 /* Victory Card */
 .rank-badge {
   width: 84px;

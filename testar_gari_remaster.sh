@@ -20,9 +20,9 @@ PY
 
 URL="http://127.0.0.1:${PORT}/index.html"
 echo "=================================================="
-echo "  Faxineiro Acrobático — Remaster 2.5D (Local)"
+echo "  Faxineiro Acrobático — Remaster (2D / 2.5D)"
 echo "=================================================="
-echo "  Abrir no navegador: ${URL}"
+echo "  Seletor de Versões: ${URL}"
 echo "=================================================="
 echo "Pressione Ctrl+C ou feche esta janela para encerrar."
 

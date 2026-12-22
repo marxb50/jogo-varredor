@@ -1,0 +1,20 @@
+{
+	"name": "Faxineiro Acrobático — Remaster",
+	"short_name": "Faxineiro Remaster",
+	"description": "Ação e plataforma 2.5D com vassoura pelas ruas de Parnamirim — Remaster.",
+	"start_url": "./",
+	"scope": "./",
+	"display": "fullscreen",
+	"orientation": "landscape",
+	"background_color": "#071924",
+	"theme_color": "#071924",
+	"icons": [
+		{
+			"src": "index.icon.png",
+			"sizes": "128x128",
+			"type": "image/png",
+			"purpose": "any maskable"
+		}
+	]
+}
+

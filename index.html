@@ -2,169 +2,243 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Faxineiro Acrobático — Remaster</title>
-  <meta name="description" content="Faxineiro Acrobático — Remaster em 2.5D pelas ruas de Parnamirim com Gari 3D riggado e novas mecânicas de varrida." />
+  <meta name="description" content="Escolha entre a Versão 2D Clássica (Godot) e o novo Remaster 2.5D de Faxineiro Acrobático — Remaster." />
+  <meta name="theme-color" content="#0e56d8" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" href="index.icon.png" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="mobile.css" />
+  <link rel="apple-touch-icon" href="index.apple-touch-icon.png" />
+  <style>
+    :root {
+      --blue: #0e56d8;
+      --blue-deep: #092c72;
+      --lime: #8eff1a;
+      --lime-dark: #45b80c;
+      --gold: #ffd438;
+      --sky-top: #1d7fe8;
+      --sky-mid: #63c5ff;
+      --sky-bot: #ffe09e;
+      --ink: #07142b;
+      --card: rgba(9, 22, 48, 0.88);
+      --border: rgba(255, 255, 255, 0.2);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+      color: #fff;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 232, 130, 0.55), transparent 36%),
+        radial-gradient(circle at 82% 18%, rgba(142, 255, 26, 0.22), transparent 30%),
+        linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bot) 100%);
+      background-attachment: fixed;
+    }
+    .wrap {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 18px 18px;
+      gap: 14px;
+    }
+    .header {
+      text-align: center;
+      max-width: 760px;
+      padding: 14px 24px;
+      border-radius: 24px;
+      background: rgba(7, 20, 43, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 18px 46px rgba(6, 20, 46, 0.32);
+      backdrop-filter: blur(8px);
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 99px;
+      background: rgba(142, 255, 26, 0.18);
+      border: 1.5px solid var(--lime);
+      color: var(--lime);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.11em;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(26px, 4.8vw, 46px);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      line-height: 1.06;
+      text-shadow: 0 3px 0 #07193a;
+    }
+    h1 span { color: var(--gold); }
+    .subtitle {
+      margin-top: 10px;
+      font-size: clamp(13px, 2vw, 15px);
+      color: #e4f0ff;
+      line-height: 1.45;
+    }
+    .grid {
+      width: 100%;
+      max-width: 900px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px 22px;
+      border-radius: 22px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      box-shadow: 0 22px 50px rgba(4, 15, 38, 0.42);
+      text-decoration: none;
+      color: #fff;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      backdrop-filter: blur(8px);
+    }
+    .card:hover, .card:focus-visible {
+      transform: translateY(-5px);
+      outline: none;
+    }
+    .card.is-remaster {
+      border-color: var(--lime);
+      background: linear-gradient(155deg, rgba(11, 35, 84, 0.94) 0%, rgba(10, 26, 52, 0.95) 60%, rgba(28, 56, 12, 0.92) 100%);
+      box-shadow: 0 24px 56px rgba(8, 30, 8, 0.45), 0 0 0 1px rgba(142, 255, 26, 0.25);
+    }
+    .card.is-remaster:hover {
+      box-shadow: 0 28px 64px rgba(10, 40, 10, 0.55), 0 0 26px rgba(142, 255, 26, 0.35);
+    }
+    .card.is-classic:hover {
+      border-color: #6bc4ff;
+      box-shadow: 0 28px 64px rgba(6, 20, 48, 0.52), 0 0 24px rgba(107, 196, 255, 0.30);
+    }
+    .pill-tag {
+      align-self: flex-start;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+    .is-remaster .pill-tag {
+      background: var(--lime);
+      color: #081804;
+    }
+    .is-classic .pill-tag {
+      background: rgba(107, 196, 255, 0.2);
+      border: 1px solid #6bc4ff;
+      color: #aee1ff;
+    }
+    .card-icon {
+      font-size: 38px;
+      line-height: 1;
+      margin-top: 2px;
+    }
+    .card h2 {
+      font-size: clamp(21px, 3vw, 27px);
+      font-weight: 900;
+      letter-spacing: 0.01em;
+    }
+    .card p {
+      font-size: 14px;
+      color: #d6e6ff;
+      line-height: 1.48;
+    }
+    .features {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      margin-top: 2px;
+      font-size: 13px;
+      color: #edf4ff;
+    }
+    .features li::before {
+      content: "✓ ";
+      font-weight: 900;
+    }
+    .is-remaster .features li::before { color: var(--lime); }
+    .is-classic .features li::before { color: #6bc4ff; }
+    .cta {
+      margin-top: auto;
+      padding: 13px 18px;
+      border-radius: 15px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+    .is-remaster .cta {
+      background: linear-gradient(135deg, var(--lime), #5ce013);
+      color: #081905;
+      box-shadow: 0 8px 22px rgba(142, 255, 26, 0.35);
+    }
+    .is-classic .cta {
+      background: linear-gradient(135deg, #2b8dff, var(--blue));
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(14, 86, 216, 0.42);
+    }
+    .foot {
+      font-size: 12px;
+      font-weight: 700;
+      color: #082047;
+      background: rgba(255, 255, 255, 0.58);
+      padding: 6px 14px;
+      border-radius: 99px;
+      text-align: center;
+    }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 20px; }
+    }
+  </style>
 </head>
 <body>
-  <div id="game-shell">
-    <canvas id="webglCanvas" aria-label="Faxineiro Acrobático 2.5D"></canvas>
-
-    <!-- HUD -->
-    <header class="hud-bar" id="hud" aria-live="polite">
-      <div class="hud-group hud-left">
-        <div class="brand-badge">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <div>
-            <strong>FAXINEIRO ACROBÁTICO</strong>
-            <small id="stage-label">FASE 1 • RUA DA BARREIRA — REMASTER</small>
-          </div>
-        </div>
-        <div class="meter-card">
-          <div class="meter-head">
-            <span>LIMPEZA</span>
-            <strong id="clean-pct">0%</strong>
-          </div>
-          <div class="meter-track"><div class="meter-fill lime" id="clean-bar" style="width:0%"></div></div>
-        </div>
-        <div class="meter-card meter-super">
-          <div class="meter-head">
-            <span>SUPER (V)</span>
-            <strong id="super-pct">0%</strong>
-          </div>
-          <div class="meter-track"><div class="meter-fill gold" id="super-bar" style="width:0%"></div></div>
-        </div>
-      </div>
-
-      <div class="hud-group hud-right">
-        <div class="stat-pill" id="combo-pill">
-          <small>COMBO</small>
-          <strong id="combo-val">0×</strong>
-        </div>
-        <div class="stat-pill">
-          <small>PONTOS</small>
-          <strong id="score-val">0</strong>
-        </div>
-        <div class="stat-pill">
-          <small>TEMPO</small>
-          <strong id="time-val">00:00</strong>
-        </div>
-        <button class="hud-btn" id="btn-mute" type="button" title="Som (M)">🔊</button>
-        <button class="hud-btn" id="btn-restart" type="button" title="Reiniciar (R)">↻</button>
-        <button class="hud-btn" id="btn-help" type="button" title="Controles">?</button>
-        <button class="hud-btn" id="fullscreen-button" type="button" title="Tela cheia">⛶</button>
-      </div>
+  <main class="wrap">
+    <header class="header">
+      <div class="badge">PARNAMIRIM RN • ESCOLHA SUA VERSÃO</div>
+      <h1>FAXINEIRO ACROBÁTICO <span>REMASTER</span></h1>
+      <p class="subtitle">
+        Jogue a nova edição em <strong>2.5D estilo Switch 2</strong> com o Gari 3D e varrida automática,
+        ou revisite a <strong>Versão 2D Clássica (Godot)</strong> original preservada na íntegra.
+      </p>
     </header>
 
-    <div id="popup-layer" class="popup-layer" aria-hidden="true"></div>
-
-    <!-- Desktop Controls Hint Strip -->
-    <div class="key-strip" id="key-strip">
-      <span><kbd>←→</kbd> Correr (Varre Auto!)</span>
-      <span><kbd>Espaço</kbd> Pulo</span>
-      <span><kbd>X</kbd> Varrida Forte 3×</span>
-      <span><kbd>C</kbd> Giro-Dash</span>
-      <span><kbd>↓+X</kbd> Pogo</span>
-      <span><kbd>↑+←→</kbd> Parede / Teto</span>
-      <span><kbd>V</kbd> Super Limpeza</span>
-    </div>
-
-    <!-- Title / Stage Select Overlay -->
-    <section class="overlay" id="title-overlay">
-      <div class="hero-card">
-        <div class="edition-tag">EDIÇÃO 2.5D • PARNAMIRIM RN</div>
-        <h1>FAXINEIRO ACROBÁTICO <span>REMASTER</span></h1>
-        <p class="hero-sub">
-          Corra pelas ruas de Parnamirim até a Barreira do Inferno com combo de varridas 3×,
-          Giro-Dash, pogo de vassoura, corrida em paredes e tetos — em 2.5D!
-        </p>
-
-        <div class="stage-picker" id="stage-picker">
-          <button class="stage-btn is-selected" data-stage="0" type="button">
-            <span class="st-code">FASE 1</span>
-            <strong>Rua da Barreira</strong>
-            <small>Parnamirim Clássica</small>
-            <em class="st-best" data-best="0">—</em>
-          </button>
-          <button class="stage-btn" data-stage="1" type="button">
-            <span class="st-code">FASE 2</span>
-            <strong>Ladeiras do Centro</strong>
-            <small>Deslizes &amp; Paredes</small>
-            <em class="st-best" data-best="1">—</em>
-          </button>
-          <button class="stage-btn" data-stage="2" type="button">
-            <span class="st-code">FASE 3</span>
-            <strong>Grande Mutirão</strong>
-            <small>Orla ao Entardecer</small>
-            <em class="st-best" data-best="2">—</em>
-          </button>
-        </div>
-
-        <button class="cta-btn" id="btn-play" type="button">▶ JOGAR AGORA — REMASTER</button>
-      </div>
-    </section>
-
-    <!-- Victory / Stage Clear Overlay -->
-    <section class="overlay is-hidden" id="clear-overlay">
-      <div class="hero-card clear-card">
-        <div class="edition-tag">FASE LIMPA!</div>
-        <h2 id="clear-title">Rua da Barreira Concluída!</h2>
-        <div class="rank-badge" id="clear-rank">S</div>
-        <div class="clear-stats">
-          <div><small>LIMPEZA</small><strong id="clear-clean">100%</strong></div>
-          <div><small>COMBO MÁX</small><strong id="clear-combo">12×</strong></div>
-          <div><small>PONTOS</small><strong id="clear-score">4200</strong></div>
-          <div><small>TEMPO</small><strong id="clear-time">00:34</strong></div>
-        </div>
-        <div class="clear-actions">
-          <button class="sec-btn" id="btn-replay" type="button">↻ Jogar de novo</button>
-          <button class="cta-btn" id="btn-next" type="button">Próxima Fase →</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Help Modal -->
-    <section class="overlay is-hidden" id="help-overlay">
-      <div class="hero-card help-card">
-        <h2>Controles — Remaster</h2>
-        <ul class="help-list">
-          <li><strong>Setas / A, D</strong>: Mover (<strong>Shift</strong> corre mais rápido)</li>
-          <li><strong>Espaço / Z / ↑</strong>: Pulo variável + varrida automática (duplo pulo no ar)</li>
-          <li><strong>X / K</strong>: Combo de varrida em 3 golpes (frente, subida e onda dourada)</li>
-          <li><strong>C / L</strong>: Giro-Dash tornado 360° (aperte perto do fim para encadear!)</li>
-          <li><strong>↓ + X (ar)</strong>: Vassoura Pogo — quica em inimigos e lixo e recarrega saltos</li>
-          <li><strong>↓ + C (ar)</strong>: Mergulho com onda radial de limpeza ao tocar o chão</li>
-          <li><strong>↓ na ladeira</strong>: Deslize em alta velocidade mantendo o embalo</li>
-          <li><strong>↑ + direção</strong>: Corre por paredes e até de cabeça para baixo em vigas!</li>
-          <li><strong>V / E</strong>: Super Limpeza quando a barra dourada chegar a 100%</li>
+    <section class="grid" aria-label="Versões disponíveis">
+      <a class="card is-remaster" id="pick-remaster" href="./remaster/index.html">
+        <span class="pill-tag">✨ NOVO • REMASTER 2.5D</span>
+        <div class="card-icon" aria-hidden="true">🧹</div>
+        <h2>Remaster 2.5D</h2>
+        <p>Parnamirim reconstruída em 3D com iluminação HDRI/PBR, Bloom e carregamento instantâneo.</p>
+        <ul class="features">
+          <li>Gari 3D com uniforme oficial e pegada natural nas duas mãos</li>
+          <li>Varrida automática enquanto você corre pelas ruas</li>
+          <li>3 fases até a Barreira do Inferno + combo 3×, Pogo e Giro-Dash</li>
+          <li>PC (teclado) e Celular (controles touch)</li>
         </ul>
-        <button class="cta-btn" id="btn-close-help" type="button">Entendi!</button>
-      </div>
+        <span class="cta">▶ JOGAR REMASTER 2.5D</span>
+      </a>
+
+      <a class="card is-classic" id="pick-classic" href="./classico-2d/index.html">
+        <span class="pill-tag">🕹️ ORIGINAL • CLÁSSICO 2D</span>
+        <div class="card-icon" aria-hidden="true">🎮</div>
+        <h2>Versão 2D Clássica</h2>
+        <p>A exportação Web original em Godot Engine preservada exatamente como foi publicada.</p>
+        <ul class="features">
+          <li>Visual e física 2D originais do Faxineiro Acrobático</li>
+          <li>Trilha sonora e efeitos originais</li>
+          <li>Controles de teclado e D-Pad mobile integrados</li>
+          <li>Botão rápido para voltar ao Remaster 2.5D quando quiser</li>
+        </ul>
+        <span class="cta">▶ JOGAR VERSÃO 2D</span>
+      </a>
     </section>
 
-    <!-- Mobile Touch Controls -->
-    <div class="mobile-controls" id="mobile-controls">
-      <div class="dpad" aria-label="Direção">
-        <button class="control-button dpad-up" data-action="up" type="button" aria-label="Cima">▲</button>
-        <button class="control-button dpad-left" data-action="left" type="button" aria-label="Esquerda">◀</button>
-        <span class="dpad-center" aria-hidden="true"></span>
-        <button class="control-button dpad-right" data-action="right" type="button" aria-label="Direita">▶</button>
-        <button class="control-button dpad-down" data-action="down" type="button" aria-label="Baixo">▼</button>
-      </div>
-      <div class="action-pad" aria-label="Ações">
-        <button class="control-button action-button action-super is-locked" id="btn-touch-super" data-action="super" type="button" aria-label="Super Limpeza"><strong>V</strong><small>SUPER</small></button>
-        <button class="control-button action-button action-sweep" data-action="sweep" type="button" aria-label="Varrer Combo"><strong>X</strong><small>VARRER</small></button>
-        <button class="control-button action-button action-spin" data-action="spin" type="button" aria-label="Giro Dash"><strong>C</strong><small>GIRO</small></button>
-        <button class="control-button action-button action-jump" data-action="jump" type="button" aria-label="Pular e Varrer"><strong>A</strong><small>PULO</small></button>
-      </div>
-    </div>
-  </div>
-
-  <script src="mobile.js"></script>
-  <script type="module" src="src/main.js"></script>
+    <p class="foot">Você pode alternar entre a Versão 2D e o Remaster 2.5D a qualquer momento pelo botão ⇄ no topo da tela.</p>
+  </main>
 </body>
 </html>

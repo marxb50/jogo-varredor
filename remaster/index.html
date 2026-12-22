@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover" />
+  <title>Faxineiro Acrobático — Remaster</title>
+  <meta name="description" content="Faxineiro Acrobático — Remaster em 2.5D pelas ruas de Parnamirim com Gari 3D riggado e novas mecânicas de varrida." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="index.icon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mobile.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="webglCanvas" aria-label="Faxineiro Acrobático 2.5D"></canvas>
+
+    <!-- HUD -->
+    <header class="hud-bar" id="hud" aria-live="polite">
+      <div class="hud-group hud-left">
+        <div class="brand-badge">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div>
+            <strong>FAXINEIRO ACROBÁTICO</strong>
+            <small id="stage-label">FASE 1 • RUA DA BARREIRA — REMASTER</small>
+          </div>
+        </div>
+        <div class="meter-card">
+          <div class="meter-head">
+            <span>LIMPEZA</span>
+            <strong id="clean-pct">0%</strong>
+          </div>
+          <div class="meter-track"><div class="meter-fill lime" id="clean-bar" style="width:0%"></div></div>
+        </div>
+        <div class="meter-card meter-super">
+          <div class="meter-head">
+            <span>SUPER (V)</span>
+            <strong id="super-pct">0%</strong>
+          </div>
+          <div class="meter-track"><div class="meter-fill gold" id="super-bar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="hud-group hud-right">
+        <div class="stat-pill" id="combo-pill">
+          <small>COMBO</small>
+          <strong id="combo-val">0×</strong>
+        </div>
+        <div class="stat-pill">
+          <small>PONTOS</small>
+          <strong id="score-val">0</strong>
+        </div>
+        <div class="stat-pill">
+          <small>TEMPO</small>
+          <strong id="time-val">00:00</strong>
+        </div>
+        <a class="hud-btn hud-version-btn" href="../index.html" title="Trocar versão (2D Clássica / Remaster)">⇄</a>
+        <button class="hud-btn" id="btn-mute" type="button" title="Som (M)">🔊</button>
+        <button class="hud-btn" id="btn-restart" type="button" title="Reiniciar (R)">↻</button>
+        <button class="hud-btn" id="btn-help" type="button" title="Controles">?</button>
+        <button class="hud-btn" id="fullscreen-button" type="button" title="Tela cheia">⛶</button>
+      </div>
+    </header>
+
+    <div id="popup-layer" class="popup-layer" aria-hidden="true"></div>
+
+    <!-- Desktop Controls Hint Strip -->
+    <div class="key-strip" id="key-strip">
+      <span><kbd>←→</kbd> Correr (Varre Auto!)</span>
+      <span><kbd>Espaço</kbd> Pulo</span>
+      <span><kbd>X</kbd> Varrida Forte 3×</span>
+      <span><kbd>C</kbd> Giro-Dash</span>
+      <span><kbd>↓+X</kbd> Pogo</span>
+      <span><kbd>↑+←→</kbd> Parede / Teto</span>
+      <span><kbd>V</kbd> Super Limpeza</span>
+    </div>
+
+    <!-- Title / Stage Select Overlay -->
+    <section class="overlay" id="title-overlay">
+      <div class="hero-card">
+        <div class="edition-tag">EDIÇÃO 2.5D • PARNAMIRIM RN</div>
+        <h1>FAXINEIRO ACROBÁTICO <span>REMASTER</span></h1>
+        <p class="hero-sub">
+          Corra pelas ruas de Parnamirim até a Barreira do Inferno com combo de varridas 3×,
+          Giro-Dash, pogo de vassoura, corrida em paredes e tetos — em 2.5D!
+        </p>
+
+        <div class="stage-picker" id="stage-picker">
+          <button class="stage-btn is-selected" data-stage="0" type="button">
+            <span class="st-code">FASE 1</span>
+            <strong>Rua da Barreira</strong>
+            <small>Parnamirim Clássica</small>
+            <em class="st-best" data-best="0">—</em>
+          </button>
+          <button class="stage-btn" data-stage="1" type="button">
+            <span class="st-code">FASE 2</span>
+            <strong>Ladeiras do Centro</strong>
+            <small>Deslizes &amp; Paredes</small>
+            <em class="st-best" data-best="1">—</em>
+          </button>
+          <button class="stage-btn" data-stage="2" type="button">
+            <span class="st-code">FASE 3</span>
+            <strong>Grande Mutirão</strong>
+            <small>Orla ao Entardecer</small>
+            <em class="st-best" data-best="2">—</em>
+          </button>
+        </div>
+
+        <button class="cta-btn" id="btn-play" type="button">▶ JOGAR AGORA — REMASTER</button>
+        <div class="version-switch-row">
+          <a class="ver-pill" href="../classico-2d/index.html">🕹️ Jogar Versão 2D Clássica</a>
+          <a class="ver-pill is-subtle" href="../index.html">⇄ Menu de Versões</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Victory / Stage Clear Overlay -->
+    <section class="overlay is-hidden" id="clear-overlay">
+      <div class="hero-card clear-card">
+        <div class="edition-tag">FASE LIMPA!</div>
+        <h2 id="clear-title">Rua da Barreira Concluída!</h2>
+        <div class="rank-badge" id="clear-rank">S</div>
+        <div class="clear-stats">
+          <div><small>LIMPEZA</small><strong id="clear-clean">100%</strong></div>
+          <div><small>COMBO MÁX</small><strong id="clear-combo">12×</strong></div>
+          <div><small>PONTOS</small><strong id="clear-score">4200</strong></div>
+          <div><small>TEMPO</small><strong id="clear-time">00:34</strong></div>
+        </div>
+        <div class="clear-actions">
+          <button class="sec-btn" id="btn-replay" type="button">↻ Jogar de novo</button>
+          <button class="cta-btn" id="btn-next" type="button">Próxima Fase →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Help Modal -->
+    <section class="overlay is-hidden" id="help-overlay">
+      <div class="hero-card help-card">
+        <h2>Controles — Remaster</h2>
+        <ul class="help-list">
+          <li><strong>Setas / A, D</strong>: Mover (<strong>Shift</strong> corre mais rápido)</li>
+          <li><strong>Espaço / Z / ↑</strong>: Pulo variável + varrida automática (duplo pulo no ar)</li>
+          <li><strong>X / K</strong>: Combo de varrida em 3 golpes (frente, subida e onda dourada)</li>
+          <li><strong>C / L</strong>: Giro-Dash tornado 360° (aperte perto do fim para encadear!)</li>
+          <li><strong>↓ + X (ar)</strong>: Vassoura Pogo — quica em inimigos e lixo e recarrega saltos</li>
+          <li><strong>↓ + C (ar)</strong>: Mergulho com onda radial de limpeza ao tocar o chão</li>
+          <li><strong>↓ na ladeira</strong>: Deslize em alta velocidade mantendo o embalo</li>
+          <li><strong>↑ + direção</strong>: Corre por paredes e até de cabeça para baixo em vigas!</li>
+          <li><strong>V / E</strong>: Super Limpeza quando a barra dourada chegar a 100%</li>
+        </ul>
+        <button class="cta-btn" id="btn-close-help" type="button">Entendi!</button>
+      </div>
+    </section>
+
+    <!-- Mobile Touch Controls -->
+    <div class="mobile-controls" id="mobile-controls">
+      <div class="dpad" aria-label="Direção">
+        <button class="control-button dpad-up" data-action="up" type="button" aria-label="Cima">▲</button>
+        <button class="control-button dpad-left" data-action="left" type="button" aria-label="Esquerda">◀</button>
+        <span class="dpad-center" aria-hidden="true"></span>
+        <button class="control-button dpad-right" data-action="right" type="button" aria-label="Direita">▶</button>
+        <button class="control-button dpad-down" data-action="down" type="button" aria-label="Baixo">▼</button>
+      </div>
+      <div class="action-pad" aria-label="Ações">
+        <button class="control-button action-button action-super is-locked" id="btn-touch-super" data-action="super" type="button" aria-label="Super Limpeza"><strong>V</strong><small>SUPER</small></button>
+        <button class="control-button action-button action-sweep" data-action="sweep" type="button" aria-label="Varrer Combo"><strong>X</strong><small>VARRER</small></button>
+        <button class="control-button action-button action-spin" data-action="spin" type="button" aria-label="Giro Dash"><strong>C</strong><small>GIRO</small></button>
+        <button class="control-button action-button action-jump" data-action="jump" type="button" aria-label="Pular e Varrer"><strong>A</strong><small>PULO</small></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="mobile.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
